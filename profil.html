@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aniwma - Profil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -25,30 +28,26 @@
         </nav>
     </header>
     <main>
-        <section>
-            <h2>Profilim: ArmlessArceus</h2>
+        <section class="profilkarti">
+            <h2>Profilim: Armless Arceus</h2>
             <p><strong>Toplam İzlenen Anime:</strong> 42</p>
             <p><strong>Tamamlanan:</strong> 30 | <strong>İzlenen Bölüm:</strong> 854</p>
-            
-            <br>
-            <a href="listem.html">Anime Listeme Git</a>
+            <a href="listem.html" class="buton">Anime listeme git</a>
         </section>
-        <hr>
-        <section>
+        <section class="profilkarti">
             <h3>Favori Animelerim</h3>
-            <ul>
+            <ul class="favoriler">
                 <li><a href="detay.html">Steins;Gate</a></li>
                 <li><a href="detay.html">Frieren: Beyond Journey's End</a></li>
                 <li><a href="detay.html">Gintama</a></li>
             </ul>
         </section>
-        <hr>
-        <section>
+        <section class="profilkarti">
             <h3>Hesap Ayarları</h3>
-            <form action="#" method="post">
-                <label for="yeni">Yeni Şifre Belirle:</label>
+            <form action="#" method="post" class="ayarform">
+                <label for="yeni">Yeni şifre belirle:</label>
                 <input type="password" id="yeni" name="yeni" placeholder="Yeni şifrenizi girin" required>
-                <button type="submit">Şifreyi Kaydet</button>
+                <button type="submit" class="buton">Şifreyi Kaydet</button>
             </form>
         </section>
     </main>

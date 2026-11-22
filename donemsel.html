@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aniwma - Dönemsel Animeler</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -25,19 +28,23 @@
         </nav>
     </header>
     <main>
-        <section>
+        <section class="profilkarti">
             <h2>Dönemsel Animeler</h2>
-            <label for="donem">Dönem Seçin:</label>
-            <select id="donem" name ="donem">
-                <option value="ilk2026">İlkbahar 2026</option>
-                <option value="yaz2026">Yaz 2026</option>
-                <option value="son2026" selected>Sonbahar 2026</option>
-                <option value="kis2026">Kış 2026</option>
-            </select>
+            <div class="detayform">
+                <div class="form-grup">
+                    <label for="donem">Dönem Seçin:</label>
+                    <select id="donem" name="donem">
+                        <option value="ilk2026">İlkbahar 2026</option>
+                        <option value="yaz2026">Yaz 2026</option>
+                        <option value="son2026" selected>Sonbahar 2026</option>
+                        <option value="kis2026">Kış 2026</option>
+                    </select>
+                </div>
+            </div>
         </section>
-        <section>
+        <section class="profilkarti">
             <h3>Seçilen Dönem: Sonbahar 2026</h3>
-            <ul>
+            <ul class="favoriler">
                 <li><a href="detay.html">Dandadan</a></li>
                 <li><a href="detay.html">Re:Zero 3. Sezon</a></li>
                 <li><a href="detay.html">Blue Box</a></li>

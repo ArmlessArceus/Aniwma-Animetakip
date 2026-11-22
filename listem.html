@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aniwma - İzleme Listesi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -25,26 +28,38 @@
         </nav>
     </header>
     <main>
-        <section>
-            <a href="profil.html">Profile dön</a>
-        </section>
-        <section>
+        <div class="gerialani">
+            <a href="profil.html" class="gerilink">&#8592; Profile Dön</a>
+        </div>
+        <section class="profilkarti">
             <h2>İzleme listesi</h2>
-            <ul>
-                <li style="margin-bottom: 10px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
-                    <strong>Frieren: Beyond Journey's End</strong> - Tamamlandı (Puan: 10) 
-                    <button type="button" style="margin-left: 10px;">Düzenle</button> 
-                    <button type="button">Sil</button>
+            <ul class="izlemelistesi">
+                <li>
+                    <div class="listebilgi">
+                        <strong>Frieren: Beyond Journey's End</strong> - Tamamlandı (Puan: 10)
+                    </div>
+                    <div class="listebuton">
+                        <button type="button" class="buton">Düzenle</button>
+                        <button type="button" class="buton silbuton">Sil</button>
+                    </div>
                 </li>
                 <li>
-                    <strong>Attack on Titan</strong> - Tamamlandı (Puan: 9)
-                    <button type="button" style="margin-left: 10px;">Düzenle</button> 
-                    <button type="button">Sil</button>
+                    <div class="listebilgi">
+                        <strong>Attack on Titan</strong> - Tamamlandı (Puan: 9)
+                    </div>
+                    <div class="listebuton">
+                        <button type="button" class="buton">Düzenle</button>
+                        <button type="button" class="buton silbuton">Sil</button>
+                    </div>
                 </li>
                 <li>
-                    <strong>K-on</strong> - İzliyorum (Puan: 8)
-                    <button type="button" style="margin-left: 10px;">Düzenle</button> 
-                    <button type="button">Sil</button>
+                    <div class="listebilgi">
+                        <strong>K-On!</strong> - İzliyorum (Puan: 8)
+                    </div>
+                    <div class="listebuton">
+                        <button type="button" class="buton">Düzenle</button>
+                        <button type="button" class="buton silbuton">Sil</button>
+                    </div>
                 </li>
             </ul>
         </section>
