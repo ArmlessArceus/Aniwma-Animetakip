@@ -320,7 +320,44 @@ footer{
 .siralamalistesi li a:hover {
     color: #ed8a63;
 }
-
+.modal-arka {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-arka.acik {
+    display: flex;
+}
+.modal-kutu {
+    background-color: #ffffff;
+    padding: 25px 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 380px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+.modal-kutu h3 {
+    color: #4a5759;
+    margin-bottom: 15px;
+}
+.ayarform select {
+    padding: 10px 12px;
+    border: 2px solid #dcdcdc;
+    border-radius: 6px;
+    font-family: inherit;
+    background-color: #fff;
+    outline: none;
+}
+.ayarform select:focus {
+    border-color: #ed8a63;
+}
 
 
 @media (max-width: 768px) {
