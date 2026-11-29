@@ -90,7 +90,8 @@ main ul li:hover{
 }
 main ul li img{
     width: 100%;
-    height: auto;
+    height: 250px;
+    object-fit: cover;
     border-radius: 5px;
 }
 main ul li a{
@@ -293,32 +294,52 @@ footer{
     background-color: #a84438;
 }
 .siralamalistesi {
-    list-style-position: inside;
+    list-style: none;
+    counter-reset: sira;
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 .siralamalistesi li {
+    counter-increment: sira;
+    display: flex;
+    align-items: center;
+    gap: 15px;
     background-color: #fdfbf7;
     border: 1px solid #e0e0e0;
     border-radius: 8px;
-    padding: 15px 20px;
+    padding: 10px 20px;
     font-weight: 600;
-    color: #ed8a63;
     transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.siralamalistesi li::before {
+    content: counter(sira) ".";
+    color: #ed8a63;
+    font-size: 18px;
+    min-width: 28px;
 }
 .siralamalistesi li:hover {
     transform: translateX(5px);
     border-color: #ed8a63;
 }
 .siralamalistesi li a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
     text-decoration: none;
     color: #4a5759;
-    margin-left: 8px;
     transition: color 0.2s ease;
 }
 .siralamalistesi li a:hover {
     color: #ed8a63;
+}
+.siralamalistesi li img {
+    width: 45px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 5px;
+    flex-shrink: 0;
 }
 .modal-arka {
     display: none;
