@@ -379,7 +379,13 @@ footer{
 .ayarform select:focus {
     border-color: #ed8a63;
 }
-
+.hatali-input {
+    border-color: #c05a4d !important;
+    background-color: #fff5f5 !important;
+}
+.gizli {
+    display: none;
+}
 
 @media (max-width: 768px) {
     header {

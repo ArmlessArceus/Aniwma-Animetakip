@@ -28,29 +28,44 @@
         </nav>
     </header>
     <main>
-        <section class="profilkarti">
-            <h2>Profilim: Armless Arceus</h2>
-            <p><strong>Toplam İzlenen Anime:</strong> 42</p>
-            <p><strong>Tamamlanan:</strong> 30 | <strong>İzlenen Bölüm:</strong> 854</p>
-            <a href="listem.html" class="buton">Anime listeme git</a>
-        </section>
-        <section class="profilkarti">
-            <h3>Favori Animelerim</h3>
-            <ul class="favoriler">
-                <li><a href="detay.html">Steins;Gate</a></li>
-                <li><a href="detay.html">Frieren: Beyond Journey's End</a></li>
-                <li><a href="detay.html">Gintama</a></li>
-            </ul>
-        </section>
-        <section class="profilkarti">
-            <h3>Hesap Ayarları</h3>
-            <form action="#" method="post" class="ayarform" id="sifreForm">
-                <label for="yeni">Yeni şifre belirle:</label>
-                <input type="password" id="yeni" name="yeni" placeholder="Yeni şifrenizi girin" required>
-                <button type="submit" class="buton">Şifreyi Kaydet</button>
-                <p id="sifreMesaj"></p>
+        <section id="girisEkrani" class="profilkarti">
+            <h2>Aniwma'ya Giriş Yap</h2>
+            <p>Profilinizi ve ayarlarınızı görmek için giriş yapın.</p>
+            <form action="#" method="post" class="ayarform" id="girisForm" novalidate>
+                <label for="kullaniciAdi">Kullanıcı Adı:</label>
+                <input type="text" id="kullaniciAdi" placeholder="Örn: Armless Arceus">
+                <label for="girisSifre">Şifre:</label>
+                <input type="password" id="girisSifre" placeholder="Şifrenizi girin">
+                <button type="submit" class="buton">Giriş Yap</button>
+                <p id="girisMesaj"></p>
             </form>
         </section>
+        <div id="profilIcerik" class="gizli">
+            <section class="profilkarti">
+                <h2>Profilim: Armless Arceus</h2>
+                <p><strong>Toplam İzlenen Anime:</strong> 42</p>
+                <p><strong>Tamamlanan:</strong> 30 | <strong>İzlenen Bölüm:</strong> 854</p>
+                <a href="listem.html" class="buton">Anime listeme git</a>
+                <button type="button" id="cikisButon" class="buton silbuton">Çıkış Yap</button>
+            </section>
+            <section class="profilkarti">
+                <h3>Favori Animelerim</h3>
+                <ul class="favoriler">
+                    <li><a href="detay.html">Steins;Gate</a></li>
+                    <li><a href="detay.html">Frieren: Beyond Journey's End</a></li>
+                    <li><a href="detay.html">Gintama</a></li>
+                </ul>
+            </section>
+            <section class="profilkarti">
+                <h3>Hesap Ayarları</h3>
+                <form action="#" method="post" class="ayarform" id="sifreForm" novalidate>
+                    <label for="yeni">Yeni şifre belirle:</label>
+                    <input type="password" id="yeni" name="yeni" placeholder="Yeni şifrenizi girin" required>
+                    <button type="submit" class="buton">Şifreyi Kaydet</button>
+                    <p id="sifreMesaj"></p>
+                </form>
+            </section>
+        </div>
     </main>
     <footer>
         <p>&copy; Aniwma-Anime Takip Projesi</p>
