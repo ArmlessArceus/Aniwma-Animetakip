@@ -386,6 +386,23 @@ footer{
 .gizli {
     display: none;
 }
+.detay-ust {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+}
+.detay-afis {
+    width: 210px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    flex-shrink: 0;
+}
+.detay-bilgi {
+    flex: 1;
+}
+
 
 @media (max-width: 768px) {
     header {
@@ -430,5 +447,43 @@ footer{
     .izlemelistesi li {
         flex-direction: column;
         align-items: flex-start;
+    }
+    .detay-ust {
+        display: block;
+    }
+    .detay-afis {
+        float: left;
+        width: 105px;
+        height: 150px;
+        margin: 0 15px 10px 0;
+    }
+    .detay-bilgi h2 {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+    .detay-bilgi p {
+        font-size: 14px;
+    }
+    .altbaslik {
+        clear: both;
+        margin-top: 0;
+        padding-top: 15px;
+    }
+    .populer-liste {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .populer-liste li {
+        width: 100%;
+        max-width: none;
+        padding: 10px;
+    }
+    .populer-liste li img {
+        height: 175px;
+    }
+    .populer-liste li a {
+        margin-top: 0;
+        font-size: 13px;
     }
 }

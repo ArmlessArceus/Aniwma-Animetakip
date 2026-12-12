@@ -32,45 +32,49 @@
             <a href="javascript:history.back()" class="gerilink">&#8592; Geri Dön</a>
         </div>
         <section class="profilkarti">
-            <h2>Frieren: Beyond Journey's End (Örnek Taslak)</h2>
-            <p>Büyücü Frieren ve cesur grubunun İblis Kral'ı yenmesinden sonraki yılları anlatan huzurlu ve duygusal bir yolculuk hikayesi.</p>
-            
-            <h3 class="altbaslik">Listeme Ekle</h3>
-            <form action="#" method="post" class="detayform" id="detayForm" novalidate>
-                <div class="form-grup">
-                    <label for="durum">İzleme Durumu:</label>
-                    <select id="durum" name="durum" required>
-                        <option value="izliyorum">İzliyorum</option>
-                        <option value="tamamlandi">Tamamlandı</option>
-                        <option value="izlenecek">İzlemeyi Planlıyorum</option>
-                    </select>
-                </div>
+            <div class="detay-ust">
+                <img id="animeResim" class="detay-afis" src="https://cdn.myanimelist.net/images/anime/1015/138006l.jpg" alt="Anime Afişi">
+                <div class="detay-bilgi">
+                    <h2 id="animeBaslik">Frieren: Beyond Journey's End</h2>
+                    <p id="animeAciklama">Büyücü Frieren ve cesur grubunun İblis Kral'ı yenmesinden sonraki yılları anlatan huzurlu ve duygusal bir yolculuk hikayesi.</p>
+                    
+                    <h3 class="altbaslik">Listeme Ekle</h3>
+                    <form action="#" method="post" class="detayform" id="detayForm" novalidate>
+                        <div class="form-grup">
+                            <label for="durum">İzleme Durumu:</label>
+                            <select id="durum" name="durum" required>
+                                <option value="izliyorum">İzliyorum</option>
+                                <option value="tamamlandi">Tamamlandı</option>
+                                <option value="izlenecek">İzlemeyi Planlıyorum</option>
+                            </select>
+                        </div>
 
-                <div class="form-grup">
-                    <label for="puan">Puanım:</label>
-                    <select id="puan" name="puan">
-                        <option value="">Seçin</option>
-                        <option value="10">10 (Başyapıt)</option>
-                        <option value="9">9 (Harika)</option>
-                        <option value="8">8 (Çok güzel)</option>
-                        <option value="7">7 (Güzel)</option>
-                        <option value="6">6 (İyi)</option>
-                        <option value="5">5 (Ortalama)</option>
-                        <option value="4">4 (Kötü)</option>
-                        <option value="3">3 (Çok kötü)</option>
-                        <option value="2">2 (Korkunç)</option>
-                        <option value="1">1 (Rezalet)</option>
-                    </select>
+                        <div class="form-grup">
+                            <label for="puan">Puanım:</label>
+                            <select id="puan" name="puan">
+                                <option value="">Seçin</option>
+                                <option value="10">10 (Başyapıt)</option>
+                                <option value="9">9 (Harika)</option>
+                                <option value="8">8 (Çok güzel)</option>
+                                <option value="7">7 (Güzel)</option>
+                                <option value="6">6 (İyi)</option>
+                                <option value="5">5 (Ortalama)</option>
+                                <option value="4">4 (Kötü)</option>
+                                <option value="3">3 (Çok kötü)</option>
+                                <option value="2">2 (Korkunç)</option>
+                                <option value="1">1 (Rezalet)</option>
+                            </select>
+                        </div>
+                        <div class="form-grup">
+                            <label for="bolum">Bölüm:</label>
+                            <input type="number" id="bolum" name="bolum" min="0" max="28" value="0">
+                        </div>
+                        <button type="submit" class="buton">Listeye Ekle</button>
+                    </form>
+                    <p id="detayMesaj" style="margin-top: 12px; font-weight:600;"></p>
                 </div>
-                <div class="form-grup">
-                    <label for="bolum">Bölüm:</label>
-                    <input type="number" id="bolum" name="bolum" min="0" max="28" value="0">
-                </div>
-                <button type="submit" class="buton">Listeye Ekle</button>
-            </form>
-            <p id="detayMesaj" style="margin-top: 12px; font-weight:600;"></p>
+            </div>
         </section>
-
         <section class="profilkarti">
             <h3>Anime İstatistikleri</h3>
             <div class="tablokapsam">
@@ -83,11 +87,11 @@
                         <th>Puan</th>
                     </tr>
                     <tr>
-                        <td data-label="Stüdyo">Madhouse</td>
-                        <td data-label="Bölüm Sayısı">28</td>
-                        <td data-label="Yayın Yılı">2023</td>
-                        <td data-label="Durum">Tamamlandı</td>
-                        <td data-label="Puan">9.3</td>
+                        <td id="tabloStudyo" data-label="Stüdyo">Madhouse</td>
+                        <td id="tabloBolum" data-label="Bölüm Sayısı">28</td>
+                        <td id="tabloYil" data-label="Yayın Yılı">2023</td>
+                        <td id="tabloDurum" data-label="Durum">Tamamlandı</td>
+                        <td id="tabloPuan" data-label="Puan">9.3</td>
                     </tr>
                 </table>
             </div>

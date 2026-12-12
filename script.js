@@ -1,28 +1,457 @@
 const donemselAnimeler = {
-    ilk2026: ["Frieren 2. Sezon", "Dungeon Meshi", "KonoSuba"],
-    yaz2026: ["Oshi no Ko", "Gintama: Yeni Hikaye", "Bocchi the Rock!"],
-    son2026: ["Dandadan", "Re:Zero 3. Sezon", "Blue Box"],
-    kis2026: ["Solo Leveling", "Sakamoto Days", "Apothecary Diaries"]
+    ilk2026: ["atelier", "rezero4", "koorinojouheki","nippons","marriagetoxin","tsuew2"],
+    yaz2026: ["superfutari", "yanineko", "bleachkashintan","youjosenki2","kimigshinu","tenmakunojaadugar"],
+    son2026: ["kusuriya3", "aonoh2", "blackc2","hotarunoyomeiri"],
+    kis2026: ["kininatteruhito", "oshinoko3", "frieren2","fatesfake","jigoraku2"]
 };
+
+
+const animeVerileri = {
+    frieren: {
+        ad: "Frieren: Beyond Journey's End",
+        resim: "https://cdn.myanimelist.net/images/anime/1015/138006l.jpg",
+        aciklama: "Büyücü Frieren ve cesur grubunun İblis Kral'ı yenmesinden sonraki yılları anlatan huzurlu ve duygusal bir yolculuk hikayesi.",
+        studyo: "Madhouse",
+        bolum: 28,
+        yil: "2023",
+        durum: "Tamamlandı",
+        puan: "9.24"
+    },
+    aot: {
+        ad: "Attack on Titan",
+        resim: "https://cdn.myanimelist.net/images/anime/10/47347l.jpg",
+        aciklama: "Devlerin tehdidi altındaki insanlığın, devasa surların ardında verdiği hayatta kalma ve özgürlük mücadelesi.",
+        studyo: "Wit Studio",
+        bolum: 25,
+        yil: "2013",
+        durum: "Tamamlandı",
+        puan: "8.58"
+    },
+    kon: {
+        ad: "K-On!",
+        resim: "https://cdn.myanimelist.net/images/anime/10/76120.jpg",
+        aciklama: "Kapanmak üzere olan lise hafif müzik kulübünü kurtarmak için bir araya gelen dört arkadaşın neşeli ve müzik dolu günleri.",
+        studyo: "Kyoto Animation",
+        bolum: 13,
+        yil: "2009",
+        durum: "Tamamlandı",
+        puan: "7.87"
+    },
+    shoujoshuumatsu: {
+        ad: "Shoujo Shuumatsu Ryokou",
+        resim: "https://cdn.myanimelist.net/images/anime/12/88321.jpg",
+        aciklama: "Medeniyetin çöktüğü ıssız bir dünyada, iki genç kızın paletli araçlarıyla hayatta kalma ve anlam arayışı yolculuğu.",
+        studyo: "White Fox",
+        bolum: 12,
+        yil: "2017",
+        durum: "Tamamlandı",
+        puan: "8.25"
+    },
+    kusuriyasecond: {
+        ad: "Kusuriya no Hitorigoto 2. Sezon",
+        resim: "https://cdn.myanimelist.net/images/anime/1025/147458.jpg",
+        aciklama: "İmparatorluk sarayındaki gizemleri ve zehir vakalarını kıvrak zekasıyla çözen eczacı Maomao'nun yeni maceraları.",
+        studyo: "OLM",
+        bolum: 24,
+        yil: "2025",
+        durum: "Tamamlandı",
+        puan: "8.9"
+    },
+    kaoruhana: {
+        ad: "Kaoru Hana wa Rin to Saku",
+        resim: "https://cdn.myanimelist.net/images/anime/1744/150433.jpg",
+        aciklama: "Birbirine zıt iki komşu liseden Rintaro ve Kaoruko'nun önyargıları aşan sıcak ve samimi hikayesi.",
+        studyo: "CloverWorks",
+        bolum: 13,
+        yil: "2025",
+        durum: "Tamamlandı",
+        puan: "8.44"
+    },
+    ngevangelion: {
+        ad: "Neon Genesis Evangelion",
+        resim: "https://cdn.myanimelist.net/images/anime/1314/108941.jpg",
+        aciklama: "Melekler olarak bilinen gizemli varlıklara karşı dev biyomekanik Evangelion'ları kullanan genç pilotların psikolojik savaşı.",
+        studyo: "Gainax",
+        bolum: 26,
+        yil: "1995",
+        durum: "Tamamlandı",
+        puan: "8.38"
+    },
+    codegeass: {
+        ad: "Code Geass: Hangyaku no Lelouch",
+        resim: "https://cdn.myanimelist.net/images/anime/1032/135088.jpg",
+        aciklama: "Başkalarına mutlak itaat ettirme gücü 'Geass'ı elde eden sürgün prens Lelouch'un Kutsal Britanya İmparatorluğu'na karşı isyanı.",
+        studyo: "Sunrise",
+        bolum: 25,
+        yil: "2006",
+        durum: "Tamamlandı",
+        puan: "8.71"
+    },
+    zankyou: {
+        ad: "Zankyou no Terror",
+        resim: "https://cdn.myanimelist.net/images/anime/1417/117422.jpg",
+        aciklama: "Tokyo'da şifreli videolar paylaşarak şehri sarsan Nine ve Twelve adlı iki gizemli gencin geçmişle hesaplaşması.",
+        studyo: "MAPPA",
+        bolum: 11,
+        yil: "2014",
+        durum: "Tamamlandı",
+        puan: "8.08"
+    },
+    shieldhero: {
+        ad: "Tate no Yuusha no Nariagari",
+        resim: "https://cdn.myanimelist.net/images/anime/1490/101365.jpg",
+        aciklama: "Kalkan Kahramanı olarak başka bir dünyaya çağrılan Naofumi'nin, uğradığı ihanetin ardından sıfırdan yükselişi.",
+        studyo: "Kinema Citrus",
+        bolum: 25,
+        yil: "2019",
+        durum: "Tamamlandı",
+        puan: "7.89"
+    },
+    initialdf: {
+        ad: "Initial D First Stage",
+        resim: "https://cdn.myanimelist.net/images/anime/1384/127972.jpg",
+        aciklama: "Babasına tofu dağıtırken farkında olmadan efsanevi bir drift ustasına dönüşen Takumi'nin dağ geçidi yarışları.",
+        studyo: "Studio Comet",
+        bolum: 26,
+        yil: "1998",
+        durum: "Tamamlandı",
+        puan: "8.37"
+    },
+    cyberpunk: {
+        ad: "Cyberpunk: Edgerunners",
+        resim: "https://cdn.myanimelist.net/images/anime/1818/126435.jpg",
+        aciklama: "Teknoloji ve vücut modifikasyonlarının hüküm sürdüğü acımasız Night City'de hayatta kalmaya çalışan David'in hikayesi.",
+        studyo: "Trigger",
+        bolum: 10,
+        yil: "2022",
+        durum: "Tamamlandı",
+        puan: "8.63"
+    },
+    fmabbrotherhood: {
+        ad: "Fullmetal Alchemist: Brotherhood",
+        resim: "https://cdn.myanimelist.net/images/anime/1208/94745.jpg",
+        aciklama: "Yasak simya ritüeli yüzünden bedenlerini kaybeden Elric kardeşlerin, Felsefe Taşı'nı arayarak eski hallerine dönme mücadelesi.",
+        studyo: "Bones",
+        bolum: 64,
+        yil: "2009",
+        durum: "Tamamlandı",
+        puan: "9.11"
+    },
+    steinsgate: {
+        ad: "Steins;Gate",
+        resim: "https://cdn.myanimelist.net/images/anime/1935/127974.jpg",
+        aciklama: "Geçmişe mesaj gönderebilen bir düzenek icat eden eksantrik bilim insanı Okabe Rintaro ve arkadaşlarının zaman çizgileri arasındaki gerilim dolu hikayesi.",
+        studyo: "White Fox",
+        bolum: 24,
+        yil: "2011",
+        durum: "Tamamlandı",
+        puan: "9.07"
+    },
+    aots3p2: {
+        ad: "Attack on Titan 3. Sezon 2. Kısım",
+        resim: "https://cdn.myanimelist.net/images/anime/1517/100633.jpg",
+        aciklama: "Keşif Birliği'nin Maria Duvarı'nı geri almak ve Eren'in babasının bodrumundaki sırrı ortaya çıkarmak için Shiganshina'ya dönüşü.",
+        studyo: "Wit Studio",
+        bolum: 10,
+        yil: "2019",
+        durum: "Tamamlandı",
+        puan: "9.06"
+    },
+    csmreze: {
+        ad: "Chainsaw Man Movie: Reze-hen",
+        resim: "https://cdn.myanimelist.net/images/anime/1763/150638.jpg",
+        aciklama: "Denji'nin yağmurlu bir günde tanıştığı gizemli kafe çalışanı Reze ile yakınlaşması ve bu karşılaşmanın patlayıcı sonuçları.",
+        studyo: "MAPPA",
+        bolum: 1,
+        yil: "2025",
+        durum: "Tamamlandı",
+        puan: "9.04"
+    },
+    gintamafinal: {
+        ad: "Gintama: The Final",
+        resim: "https://cdn.myanimelist.net/images/anime/1245/116760.jpg",
+        aciklama: "Gintoki, Shinpachi ve Kagura'nın dünyayı yok olma tehlikesinden kurtarmak için verdikleri son ve en büyük savaş.",
+        studyo: "Bandai Namco Pictures",
+        bolum: 1,
+        yil: "2021",
+        durum: "Tamamlandı",
+        puan: "9.02"
+    },
+    gintamadegree: {
+        ad: "Gintama°",
+        resim: "https://cdn.myanimelist.net/images/anime/3/72078.jpg",
+        aciklama: "Yorozuya ekibinin gündelik absürt maceraları sürerken Shogun Suikastı ile karanlık ve destansı bir dönemece giren seri.",
+        studyo: "Bandai Namco Pictures",
+        bolum: 51,
+        yil: "2015",
+        durum: "Tamamlandı",
+        puan: "9.01"
+    },
+    rezero4: {
+        ad: "Re:Zero kara Hajimeru Isekai Seikatsu 4. Sezon",
+        resim: "https://cdn.myanimelist.net/images/anime/1540/155824.jpg",
+        aciklama: "Subaru ve ekibinin, Priestella sonrası kayıpları telafi etmek ve yeni tehditleri aşmak için Pleiades Gözetleme Kulesi'ne uzanan zorlu yolculuğu.",
+        studyo: "White Fox",
+        bolum: 19,
+        yil: "2026",
+        durum: "Tamamlandı",
+        puan: "9.05"
+    },
+    hxh: {
+        ad: "Hunter x Hunter (2011)",
+        resim: "https://cdn.myanimelist.net/images/anime/1337/99013.jpg",
+        aciklama: "Babası gibi efsanevi bir Avcı olmak isteyen genç Gon'un, zorlu Avcı sınavında edindiği dostlarla tehlikeli bir dünyayı keşfetmesi.",
+        studyo: "Madhouse",
+        bolum: 148,
+        yil: "2011",
+        durum: "Tamamlandı",
+        puan: "9.0"
+    },
+    lotgh: {
+        ad: "Ginga Eiyuu Densetsu",
+        resim: "https://cdn.myanimelist.net/images/anime/1976/142016.jpg",
+        aciklama: "Galaktik İmparatorluk ile Özgür Gezegenler İttifakı arasındaki yüz yılı aşkın savaşta, iki dahi stratejist Reinhard ve Yang'ın satranç benzeri mücadelesi.",
+        studyo: "K-Factory",
+        bolum: 110,
+        yil: "1988",
+        durum: "Tamamlandı",
+        puan: "9.0"
+    },
+    atelier: {
+        ad: "Tongari Boushi no Atelier",
+        resim: "https://cdn.myanimelist.net/images/anime/1726/155542.jpg",
+        aciklama: "Büyücü olma hayali kuran genç Coco'nun, yasak bir büyüyü yanlışlıkla kullandıktan sonra büyücü Qifrey'nin çırağı olarak büyü dünyasına adım atması.",
+        studyo: "BUG FILMS",
+        bolum: 13,
+        yil: "2026",
+        durum: "Tamamlandı",
+        puan: "8.46"
+    },
+    nippons: {
+        ad: "Nippon Sangoku",
+        resim: "https://cdn.myanimelist.net/images/anime/1623/156387.jpg",
+        aciklama: "Medeniyetin çöküp Japonya'nın üç krallığa bölündüğü bir gelecekte, Aoteru Misumi'nin zekası ve hitabetiyle ülkeyi yeniden birleştirme çabası.",
+        studyo: "Studio Kafka",
+        bolum: 12,
+        yil: "2026",
+        durum: "Tamamlandı",
+        puan: "8.51"
+    },
+    koorinojouheki: {
+        ad: "Koori no Jouheki",
+        resim: "https://cdn.myanimelist.net/images/anime/1565/154933.jpg",
+        aciklama: "İnsanlarla arasına adeta buzdan bir duvar ören lise öğrencisi Koyuki'nin, sınır tanımayan Minato ile tanışınca değişmeye başlayan gündelik hayatı.",
+        studyo: "Studio KAI",
+        bolum: 14,
+        yil: "2026",
+        durum: "Tamamlandı",
+        puan: "8.25"
+    },
+    marriagetoxin: {
+        ad: "Marriagetoxin",
+        resim: "https://cdn.myanimelist.net/images/anime/1184/160914.jpg",
+        aciklama: "Soyunu devam ettirmek için evlenmek zorunda kalan zehir suikastçısı Hikaru Gero'nun, bir evlilik dolandırıcısından yardım alarak çıktığı aksiyon dolu eş arayışı.",
+        studyo: "Bones Film",
+        bolum: 13,
+        yil: "2026",
+        durum: "Tamamlandı",
+        puan: "7.55"
+    },
+    tsuew2: {
+        ad: "Tsue to Tsurugi no Wistoria Season 2",
+        resim: "https://cdn.myanimelist.net/images/anime/1190/155788.jpg",
+        aciklama: "Hiç büyü yeteneği olmamasına rağmen kılıç ustalığıyla büyü akademisinde zirveye tırmanmaya çalışan Will Serfort'un yeni sınavları.",
+        studyo: "Actas / Bandai Namco Pictures",
+        bolum: 12,
+        yil: "2026",
+        durum: "Tamamlandı",
+        puan: "8.16"
+    },
+    superfutari: {
+        ad: "Super no Ura de Yani Suu Futari",
+        resim: "https://cdn.myanimelist.net/images/anime/1768/156339.jpg",
+        aciklama: "Yoğun iş temposundan bunalan Sasaki'nin, marketin arka tarafındaki mola alanında gizemli Tayama ile kurduğu samimi dostluk.",
+        studyo: "Asahi Production",
+        bolum: 12,
+        yil: "2026",
+        durum: "Tamamlandı",
+        puan: "8.16"
+    },
+    yanineko: {
+        ad: "Yani Neko",
+        resim: "https://cdn.myanimelist.net/images/anime/1281/156496.jpg",
+        aciklama: "Zincirleme sigara içen umursamaz kedi-kız Yani'nin absürt, tembel ve komik gündelik yaşam kesitleri.",
+        studyo: "Bibury Animation Studios",
+        bolum: 12,
+        yil: "2026",
+        durum: "Tamamlandı",
+        puan: "7.49"
+    },
+    bleachkashintan: {
+        ad: "Bleach: Sennen Kessen-hen - Kashin-tan",
+        resim: "https://cdn.myanimelist.net/images/anime/1275/158595.jpg",
+        aciklama: "Bin Yıllık Kan Savaşı'nın büyük finalinde Ichigo ve Şinigamilerin Yhwach'a karşı verdiği son ve en çetin mücadele.",
+        studyo: "Pierrot Films",
+        bolum: 10,
+        yil: "2026",
+        durum: "Tamamlandı",
+        puan: "8.76"
+    },
+    youjosenki2: {
+        ad: "Youjo Senki II",
+        resim: "https://cdn.myanimelist.net/images/anime/1917/158371.jpg",
+        aciklama: "İmparatorluğun büyücü taburunu yöneten acımasız stratejist Tanya Degurechaff'ın giderek büyüyen dünya savaşındaki yeni cepheleri.",
+        studyo: "NUT",
+        bolum: 12,
+        yil: "2026",
+        durum: "Tamamlandı",
+        puan: "8.09"
+    },
+    kimigshinu: {
+        ad: "Kimi ga Shinu made Koi wo Shitai",
+        resim: "https://cdn.myanimelist.net/images/anime/1096/158712.jpg",
+        aciklama: "Savaş için büyücü silahlar yetiştiren bir yetimhanede büyüyen Sheena'nın, ölümsüz olduğu söylenen gizemli kız Mimi ile tanışması.",
+        studyo: "ROLL2",
+        bolum: 13,
+        yil: "2026",
+        durum: "Tamamlandı",
+        puan: "7.54"
+    },
+    tenmakunojaadugar: {
+        ad: "Tenmaku no Jaadugar",
+        resim: "https://cdn.myanimelist.net/images/anime/1098/158891.jpg",
+        aciklama: "13. yüzyılda köle olarak Moğol İmparatorluğu'na getirilen zeki Fatima'nın, ilim ve stratejiyle saray dengelerini sarsan hikayesi.",
+        studyo: "Science SARU",
+        bolum: 12,
+        yil: "2026",
+        durum: "Tamamlandı",
+        puan: "8.34"
+    },
+    kusuriya3: {
+        ad: "Kusuriya no Hitorigoto 3. Sezon",
+        resim: "https://cdn.myanimelist.net/images/anime/1028/160277.jpg",
+        aciklama: "Zehir ve gizem tutkunu eczacı Maomao'nun imparatorluk sarayındaki yeni entrikaları ve sırları aydınlatmaya devam ettiği üçüncü sezon.",
+        studyo: "OLM",
+        bolum: 12,
+        yil: "2026",
+        durum: "Devam Ediyor",
+        puan: "8.58"
+    },
+    aonoh2: {
+        ad: "Ao no Hako 2. Sezon",
+        resim: "https://cdn.myanimelist.net/images/anime/1990/160267.jpg",
+        aciklama: "Badminton oyuncusu Taiki ve basketbolcu Chinatsu'nun ulusal turnuva hedefleriyle büyüyen duyguları arasındaki denge mücadelesi.",
+        studyo: "Electric Circus",
+        bolum: 12,
+        yil: "2026",
+        durum: "Devam Ediyor",
+        puan: "8.28"
+    },
+    blackc2: {
+        ad: "Black Clover 2. Sezon",
+        resim: "https://cdn.myanimelist.net/images/anime/1857/160133.jpg",
+        aciklama: "Büyü gücü olmadan Büyücü Kral olmayı hedefleyen Asta ve Kara Boğalar ekibinin Yonca Krallığı'nı korumak için geri dönüşü.",
+        studyo: "Studio Pierrot",
+        bolum: 24,
+        yil: "2026",
+        durum: "Devam Ediyor",
+        puan: "8.89"
+    },
+    hotarunoyomeiri: {
+        ad: "Hotaru no Yomeiri",
+        resim: "https://cdn.myanimelist.net/images/anime/1172/159893.jpg",
+        aciklama: "Meiji döneminde suikastçılar tarafından kaçırılan soylu Satoko'nun, hayatta kalabilmek için kendisini öldürmeye gelen Shinpei'ye evlilik teklif etmesi.",
+        studyo: "David Production",
+        bolum: 12,
+        yil: "2026",
+        durum: "Devam Ediyor",
+        puan: "7.73"
+    },
+    kininatteruhito: {
+        ad: "Kininatteru Hito ga Otoko ja Nakatta",
+        resim: "https://cdn.myanimelist.net/images/anime/1892/158854.jpg",
+        aciklama: "Rock müzik tutkunu Aya'nın, bir plak dükkanında hoşlandığı gizemli çalışanın aslında sınıfındaki sessiz kız arkadaşı Mitsuki olduğunu fark etmeden yakınlaşması.",
+        studyo: "CloverWorks",
+        bolum: 12,
+        yil: "2027",
+        durum: "Yayımlanmadı",
+        puan: "N/A"
+    },
+    oshinoko3: {
+        ad: "[Oshi no Ko] 3. Sezon",
+        resim: "https://cdn.myanimelist.net/images/anime/1979/153329.jpg",
+        aciklama: "Eğlence dünyasının karanlık yüzünde gerçeği arayan Aqua ve yıldızı parlayan Ruby'nin intikam ile sahne ışıkları arasındaki mücadelesi.",
+        studyo: "Doga Kobo",
+        bolum: 11,
+        yil: "2026",
+        durum: "Tamamlandı",
+        puan: "8.66"
+    },
+    frieren2: {
+        ad: "Sousou no Frieren 2nd Season",
+        resim: "https://cdn.myanimelist.net/images/anime/1921/154528.jpg",
+        aciklama: "Büyücü Frieren, Fern ve Stark'ın kuzey topraklarına doğru devam eden huzurlu ama tehlikelerle dolu yolculukları.",
+        studyo: "Madhouse",
+        bolum: 10,
+        yil: "2026",
+        durum: "Tamamlandı",
+        puan: "8.83"
+    },
+    fatesfake: {
+        ad: "Fate/strange Fake",
+        resim: "https://cdn.myanimelist.net/images/anime/1752/150192.jpg",
+        aciklama: "Amerika'nın Snowfield şehrinde sahte bir Kutsal Kase etrafında patlak veren, kuralların altüst olduğu kaotik bir Kutsal Kase Savaşı.",
+        studyo: "A-1 Pictures",
+        bolum: 13,
+        yil: "2026",
+        durum: "Tamamlandı",
+        puan: "8.25"
+    },
+    jigoraku2: {
+        ad: "Jigokuraku 2. Sezon",
+        resim: "https://cdn.myanimelist.net/images/anime/1772/154456.jpg",
+        aciklama: "Ölümsüzlük iksirini arayan Gabimaru ve cellat Sagiri'nin, gizemli adadaki tanrısal varlıklara karşı verdikleri hayatta kalma mücadelesinin devamı.",
+        studyo: "MAPPA",
+        bolum: 12,
+        yil: "2026",
+        durum: "Tamamlandı",
+        puan: "8.15"
+    }
+};
+
+
 const donemSecimi = document.getElementById("donem");
 const donemBaslik = document.getElementById("donemBaslik");
 const donemListesi = document.getElementById("donemListesi");
 if (donemSecimi) {
-    donemSecimi.addEventListener("change", function () {
+    function donemiListele() {
         const secilenDeger = donemSecimi.value;
         const secilenMetin = donemSecimi.options[donemSecimi.selectedIndex].text;
+
         donemBaslik.textContent = "Seçilen Dönem: " + secilenMetin;
         donemListesi.innerHTML = "";
-        const animeler = donemselAnimeler[secilenDeger];
-        animeler.forEach(function (animeAdi) {
+
+        const animeAnahtarlari = donemselAnimeler[secilenDeger] || [];
+
+        animeAnahtarlari.forEach(function (anahtar) {
+            const anime = animeVerileri[anahtar];
+            if (!anime) {
+                return;
+            }
+
             const li = document.createElement("li");
-            const a = document.createElement("a");
-            a.href = "detay.html";
-            a.textContent = animeAdi;
-            li.appendChild(a);
+            li.innerHTML = `
+                <a href="detay.html?anime=${anahtar}">
+                    <img src="${anime.resim}" alt="${anime.ad}">
+                    <br><strong>${anime.ad}</strong>
+                </a>
+            `;
             donemListesi.appendChild(li);
         });
-    });
+    }
+
+    donemiListele();
+    donemSecimi.addEventListener("change", donemiListele);
 }
 const girisEkrani = document.getElementById("girisEkrani");
 const profilIcerik = document.getElementById("profilIcerik");
@@ -106,6 +535,31 @@ if (sifreForm) {
         }
     });
 }
+const animeBaslik = document.getElementById("animeBaslik");
+if (animeBaslik) {
+    const urlParametreleri = new URLSearchParams(window.location.search);
+    const secilenAnahtar = urlParametreleri.get("anime") || "frieren";
+    const secilenAnime = animeVerileri[secilenAnahtar] || animeVerileri.frieren;
+
+    animeBaslik.textContent = secilenAnime.ad;
+    document.getElementById("animeAciklama").textContent = secilenAnime.aciklama;
+    document.getElementById("tabloStudyo").textContent = secilenAnime.studyo;
+    document.getElementById("tabloBolum").textContent = secilenAnime.bolum;
+    document.getElementById("tabloYil").textContent = secilenAnime.yil;
+    document.getElementById("tabloDurum").textContent = secilenAnime.durum;
+    document.getElementById("tabloPuan").textContent = secilenAnime.puan;
+
+    const animeResim = document.getElementById("animeResim");
+    if (animeResim) {
+        animeResim.src = secilenAnime.resim;
+        animeResim.alt = secilenAnime.ad;
+    }
+
+    const bolumAlani = document.getElementById("bolum");
+    if (bolumAlani) {
+        bolumAlani.max = secilenAnime.bolum;
+    }
+}
 const detayForm = document.getElementById("detayForm");
 const durumSecim = document.getElementById("durum");
 const puanSecim = document.getElementById("puan");
@@ -159,10 +613,44 @@ if (detayForm) {
             return;
         }
         const secilenDurum = durumSecim.options[durumSecim.selectedIndex].text;
-        const secilenPuan = puan ? puan + "/10" : "Puan verilmedi";
-        detayMesaj.textContent = `Anime listenize eklendi! (Durum: ${secilenDurum} | Bölüm: ${bolumSayi} | Puan: ${secilenPuan})`;
+        const secilenPuan = puan ? puan : "Belirtilmedi";
+        const mevcutAnimeAdi = document.getElementById("animeBaslik").textContent;
+        const guncelListe = listeyiGetir();
+        const zatenVarMi = guncelListe.some(function (anime) {
+            return anime.ad === mevcutAnimeAdi;
+        });
+        if (zatenVarMi) {
+            detayMesaj.textContent = "Bu anime zaten izleme listenizde bulunuyor!";
+            detayMesaj.style.color = "#c05a4d";
+            return;
+        }
+        guncelListe.push({
+            ad: mevcutAnimeAdi,
+            durum: secilenDurum,
+            bolum: bolumSayi,
+            puan: secilenPuan
+        });
+        listeyiKaydet(guncelListe);
+        const puanYazi = puan ? puan + "/10" : "Puan verilmedi";
+        detayMesaj.textContent = `Anime listenize eklendi! (Durum: ${secilenDurum} | Bölüm: ${bolumSayi} | Puan: ${puanYazi})`;
         detayMesaj.style.color = "#2e7d32";
     });
+}
+const varsayilanListe = [
+    { ad: "Frieren: Beyond Journey's End", durum: "Tamamlandı", bolum: 28, puan: "10" },
+    { ad: "Attack on Titan", durum: "Tamamlandı", bolum: 25, puan: "9" },
+    { ad: "K-On!", durum: "İzliyorum", bolum: 8, puan: "8" }
+];
+function listeyiGetir() {
+    const kayitliVeri = localStorage.getItem("aniwmaListe");
+    if (kayitliVeri) {
+        return JSON.parse(kayitliVeri);
+    }
+    localStorage.setItem("aniwmaListe", JSON.stringify(varsayilanListe));
+    return JSON.parse(localStorage.getItem("aniwmaListe"));
+}
+function listeyiKaydet(liste) {
+    localStorage.setItem("aniwmaListe", JSON.stringify(liste));
 }
 const izlemeListesi = document.querySelector(".izlemelistesi");
 const duzenleModal = document.getElementById("duzenleModal");
@@ -178,6 +666,30 @@ const silIptal = document.getElementById("silIptal");
 let duzenlenenSatir = null;
 let silinecekSatir = null;
 if (izlemeListesi) {
+    function listeyiEkranaCiz() {
+        const guncelListe = listeyiGetir();
+        izlemeListesi.innerHTML = "";
+
+        if (guncelListe.length === 0) {
+            izlemeListesi.innerHTML = "<p>İzleme listenizde henüz anime bulunmuyor.</p>";
+            return;
+        }
+
+        guncelListe.forEach(function (anime) {
+            const li = document.createElement("li");
+            li.innerHTML = `
+                <div class="listebilgi">
+                    <strong>${anime.ad}</strong> - ${anime.durum} | Bölüm: ${anime.bolum} (Puan: ${anime.puan})
+                </div>
+                <div class="listebuton">
+                    <button type="button" class="buton">Düzenle</button>
+                    <button type="button" class="buton silbuton">Sil</button>
+                </div>
+            `;
+            izlemeListesi.appendChild(li);
+        });
+    }
+    listeyiEkranaCiz();
     izlemeListesi.addEventListener("click", function (event) {
         const tiklanan = event.target;
         if (tiklanan.classList.contains("silbuton")) {
