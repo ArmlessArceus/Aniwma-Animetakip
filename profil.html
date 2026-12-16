@@ -30,32 +30,60 @@
     <main>
         <section id="girisEkrani" class="profilkarti">
             <h2>Aniwma'ya Giriş Yap</h2>
-            <p>Profilinizi ve ayarlarınızı görmek için giriş yapın.</p>
+            <p>Profilinizi ve listenizi görmek için giriş yapın.</p>
             <form action="#" method="post" class="ayarform" id="girisForm" novalidate>
                 <label for="kullaniciAdi">Kullanıcı Adı:</label>
-                <input type="text" id="kullaniciAdi" placeholder="Örn: Armless Arceus">
+                <input type="text" id="kullaniciAdi" placeholder="Kullanıcı adınızı girin">
                 <label for="girisSifre">Şifre:</label>
                 <input type="password" id="girisSifre" placeholder="Şifrenizi girin">
                 <button type="submit" class="buton">Giriş Yap</button>
                 <p id="girisMesaj"></p>
             </form>
+            <p class="gecis-metin">Hesabın yok mu? <button type="button" id="kayitEkraniAc" class="link-buton">Kayıt Ol</button></p>
+        </section>
+        <section id="kayitEkrani" class="profilkarti gizli">
+            <h2>Yeni Hesap Oluştur</h2>
+            <p>Kendi anime listenizi oluşturmak için kayıt olun.</p>
+            <form action="#" method="post" class="ayarform" id="kayitForm" novalidate>
+                <label for="kayitKullaniciAdi">Kullanıcı Adı:</label>
+                <input type="text" id="kayitKullaniciAdi" placeholder="En az 3 karakter">
+                <label for="kayitSifre">Şifre:</label>
+                <input type="password" id="kayitSifre" placeholder="En az 6 karakter">
+                <label for="kayitSifreTekrar">Şifre Tekrar:</label>
+                <input type="password" id="kayitSifreTekrar" placeholder="Şifrenizi tekrar girin">
+                <button type="submit" class="buton">Kayıt Ol</button>
+                <p id="kayitMesaj"></p>
+            </form>
+            <p class="gecis-metin">Zaten hesabın var mı? <button type="button" id="girisEkraniAc" class="link-buton">Giriş Yap</button></p>
         </section>
         <div id="profilIcerik" class="gizli">
             <section class="profilkarti">
-                <h2>Profilim: Armless Arceus</h2>
-                <p><strong>Listedeki Toplam Anime:</strong> <span id="istatistikToplam">0</span></p>
-                <p><strong>Tamamlanan:</strong> <span id="istatistikTamamlanan">0</span> | <strong>İzlenen Bölüm:</strong> <span id="istatistikBolum">0</span></p>
-                <p><strong>Ortalama Puan:</strong> <span id="istatistikOrtalama">-</span></p>
-                <a href="listem.html" class="buton">Anime listeme git</a>
-                <button type="button" id="cikisButon" class="buton silbuton">Çıkış Yap</button>
+                <div class="profil-ust">
+                    <div class="avatar-alani">
+                        <div class="avatar-cerceve">
+                            <img id="profilAvatarImg" class="gizli" src="" alt="Profil Fotoğrafı">
+                            <span id="profilAvatarHarf">A</span>
+                        </div>
+                        <label for="avatarInput" class="buton avatar-buton">Fotoğraf Değiştir</label>
+                        <input type="file" id="avatarInput" accept="image/*" class="gizli">
+                        <button type="button" id="avatarKaldir" class="link-buton avatar-kaldir gizli">Fotoğrafı Kaldır</button>
+                    </div>
+                    <div class="profil-bilgi">
+                        <h2 id="profilBaslik">Profilim</h2>
+                        <p><strong>Listedeki Toplam Anime:</strong> <span id="istatistikToplam">0</span></p>
+                        <p><strong>Tamamlanan:</strong> <span id="istatistikTamamlanan">0</span> | <strong>İzlenen Bölüm:</strong> <span id="istatistikBolum">0</span></p>
+                        <p><strong>Ortalama Puan:</strong> <span id="istatistikOrtalama">-</span></p>
+                        <p id="avatarMesaj" class="avatar-mesaj"></p>
+                        <div class="profil-butonlar">
+                            <a href="listem.html" class="buton">Anime listeme git</a>
+                            <button type="button" id="cikisButon" class="buton silbuton">Çıkış Yap</button>
+                        </div>
+                    </div>
+                </div>
             </section>
             <section class="profilkarti">
-                <h3>Favori Animelerim</h3>
-                <ul class="favoriler">
-                    <li><a href="detay.html?anime=kon">K-on!</a></li>
-                    <li><a href="detay.html?anime=frieren">Frieren: Beyond Journey's End</a></li>
-                    <li><a href="detay.html?anime=shoujoshuumatsu">Shoujo Shuumatsu Ryokou</a></li>
-                </ul>
+                <h3>Favori Animelerim (<span id="favoriSayisi">0</span>/10)</h3>
+                <ul id="favoriListesi" class="populer-liste"></ul>
             </section>
             <section class="profilkarti">
                 <h3>Hesap Ayarları</h3>

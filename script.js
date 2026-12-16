@@ -420,6 +420,8 @@ const animeVerileri = {
 };
 
 
+
+
 const donemSecimi = document.getElementById("donem");
 const donemBaslik = document.getElementById("donemBaslik");
 const donemListesi = document.getElementById("donemListesi");
@@ -449,31 +451,119 @@ if (donemSecimi) {
     donemiListele();
     donemSecimi.addEventListener("change", donemiListele);
 }
+function kullanicilariGetir() {
+    const kayitli = localStorage.getItem("aniwmaKullanicilar");
+    if (kayitli) {
+        return JSON.parse(kayitli);
+    }
+    const baslangic = [
+        {
+            kullaniciAdi: "Armless Arceus",
+            sifre: "123456",
+            avatar: "",
+            liste: [],
+            favoriler: []
+        }
+    ];
+    localStorage.setItem("aniwmaKullanicilar", JSON.stringify(baslangic));
+    return baslangic;
+}
+function kullanicilariKaydet(kullanicilar) {
+    localStorage.setItem("aniwmaKullanicilar", JSON.stringify(kullanicilar));
+}
+function aktifKullaniciyiGetir() {
+    const aktifAd = localStorage.getItem("aniwmaAktifKullanici");
+    if (!aktifAd) {
+        return null;
+    }
+    const kullanicilar = kullanicilariGetir();
+    return kullanicilar.find(function (k) {
+        return k.kullaniciAdi === aktifAd;
+    }) || null;
+}
+function aktifKullaniciyiGuncelle(guncelKullanici) {
+    const kullanicilar = kullanicilariGetir();
+    const indeks = kullanicilar.findIndex(function (k) {
+        return k.kullaniciAdi === guncelKullanici.kullaniciAdi;
+    });
+    if (indeks !== -1) {
+        kullanicilar[indeks] = guncelKullanici;
+        kullanicilariKaydet(kullanicilar);
+    }
+}
+function listeyiGetir() {
+    const aktif = aktifKullaniciyiGetir();
+    if (!aktif) {
+        return [];
+    }
+    return aktif.liste || [];
+}
+function listeyiKaydet(liste) {
+    const aktif = aktifKullaniciyiGetir();
+    if (!aktif) {
+        return;
+    }
+    aktif.liste = liste;
+    aktifKullaniciyiGuncelle(aktif);
+}
 const girisEkrani = document.getElementById("girisEkrani");
+const kayitEkrani = document.getElementById("kayitEkrani");
 const profilIcerik = document.getElementById("profilIcerik");
+const profilBaslik = document.getElementById("profilBaslik");
 const girisForm = document.getElementById("girisForm");
 const kullaniciInput = document.getElementById("kullaniciAdi");
 const girisSifreInput = document.getElementById("girisSifre");
 const girisMesaj = document.getElementById("girisMesaj");
+const kayitForm = document.getElementById("kayitForm");
+const kayitKullaniciInput = document.getElementById("kayitKullaniciAdi");
+const kayitSifreInput = document.getElementById("kayitSifre");
+const kayitSifreTekrarInput = document.getElementById("kayitSifreTekrar");
+const kayitMesaj = document.getElementById("kayitMesaj");
+const kayitEkraniAc = document.getElementById("kayitEkraniAc");
+const girisEkraniAc = document.getElementById("girisEkraniAc");
 const cikisButon = document.getElementById("cikisButon");
 const sifreForm = document.getElementById("sifreForm");
 const sifreInput = document.getElementById("yeni");
 const sifreMesaj = document.getElementById("sifreMesaj");
-if (girisEkrani && profilIcerik) {
-    function kayitliSifreyiAl() {
-        return localStorage.getItem("aniwmaSifre") || "123456";
-    }
+const avatarInput = document.getElementById("avatarInput");
+const avatarKaldir = document.getElementById("avatarKaldir");
+const avatarMesaj = document.getElementById("avatarMesaj");
+if (girisEkrani && kayitEkrani && profilIcerik) {
     function ekraniGuncelle() {
-        const girisYapildi = localStorage.getItem("aniwmaGiris") === "true";
-        if (girisYapildi) {
+        const aktif = aktifKullaniciyiGetir();
+        if (aktif) {
             girisEkrani.classList.add("gizli");
+            kayitEkrani.classList.add("gizli");
             profilIcerik.classList.remove("gizli");
+            if (profilBaslik) {
+                profilBaslik.textContent = "Profilim: " + aktif.kullaniciAdi;
+            }
+            if (typeof profilIstatistikleriniGuncelle === "function") {
+                profilIstatistikleriniGuncelle();
+            }
+            if (typeof favorileriEkranaCiz === "function") {
+                favorileriEkranaCiz();
+            }
+            if (typeof profilAvatariniGuncelle === "function") {
+                profilAvatariniGuncelle();
+            }
         } else {
             girisEkrani.classList.remove("gizli");
+            kayitEkrani.classList.add("gizli");
             profilIcerik.classList.add("gizli");
         }
     }
     ekraniGuncelle();
+    kayitEkraniAc.addEventListener("click", function () {
+        girisEkrani.classList.add("gizli");
+        kayitEkrani.classList.remove("gizli");
+        girisMesaj.textContent = "";
+    });
+    girisEkraniAc.addEventListener("click", function () {
+        kayitEkrani.classList.add("gizli");
+        girisEkrani.classList.remove("gizli");
+        kayitMesaj.textContent = "";
+    });
     girisForm.addEventListener("submit", function (event) {
         event.preventDefault();
         kullaniciInput.classList.remove("hatali-input");
@@ -483,12 +573,20 @@ if (girisEkrani && profilIcerik) {
         if (ad === "" || sifre === "") {
             girisMesaj.textContent = "Kullanıcı adı ve şifre boş bırakılamaz!";
             girisMesaj.style.color = "#c05a4d";
-            if (ad === "") kullaniciInput.classList.add("hatali-input");
-            if (sifre === "") girisSifreInput.classList.add("hatali-input");
+            if (ad === "") {
+                kullaniciInput.classList.add("hatali-input");
+            }
+            if (sifre === "") {
+                girisSifreInput.classList.add("hatali-input");
+            }
             return;
         }
-        if (ad === "Armless Arceus" && sifre === kayitliSifreyiAl()) {
-            localStorage.setItem("aniwmaGiris", "true");
+        const kullanicilar = kullanicilariGetir();
+        const bulunan = kullanicilar.find(function (k) {
+            return k.kullaniciAdi.toLowerCase() === ad.toLowerCase() && k.sifre === sifre;
+        });
+        if (bulunan) {
+            localStorage.setItem("aniwmaAktifKullanici", bulunan.kullaniciAdi);
             girisMesaj.textContent = "";
             kullaniciInput.value = "";
             girisSifreInput.value = "";
@@ -500,15 +598,92 @@ if (girisEkrani && profilIcerik) {
             girisSifreInput.classList.add("hatali-input");
         }
     });
+    kayitForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        kayitKullaniciInput.classList.remove("hatali-input");
+        kayitSifreInput.classList.remove("hatali-input");
+        kayitSifreTekrarInput.classList.remove("hatali-input");
+        const ad = kayitKullaniciInput.value.trim();
+        const sifre = kayitSifreInput.value;
+        const sifreTekrar = kayitSifreTekrarInput.value;
+        if (ad === "") {
+            kayitMesaj.textContent = "Kullanıcı adı boş bırakılamaz!";
+            kayitMesaj.style.color = "#c05a4d";
+            kayitKullaniciInput.classList.add("hatali-input");
+            return;
+        }
+        if (ad.length < 3) {
+            kayitMesaj.textContent = "Kullanıcı adı en az 3 karakter olmalıdır!";
+            kayitMesaj.style.color = "#c05a4d";
+            kayitKullaniciInput.classList.add("hatali-input");
+            return;
+        }
+        if (sifre.trim() === "") {
+            kayitMesaj.textContent = "Şifre alanı boş bırakılamaz!";
+            kayitMesaj.style.color = "#c05a4d";
+            kayitSifreInput.classList.add("hatali-input");
+            return;
+        }
+        if (sifre.includes(" ")) {
+            kayitMesaj.textContent = "Şifre içinde boşluk karakteri olamaz!";
+            kayitMesaj.style.color = "#c05a4d";
+            kayitSifreInput.classList.add("hatali-input");
+            return;
+        }
+        if (sifre.length < 6) {
+            kayitMesaj.textContent = "Şifre en az 6 karakter olmalıdır!";
+            kayitMesaj.style.color = "#c05a4d";
+            kayitSifreInput.classList.add("hatali-input");
+            return;
+        }
+        if (sifre !== sifreTekrar) {
+            kayitMesaj.textContent = "Şifreler birbiriyle eşleşmiyor!";
+            kayitMesaj.style.color = "#c05a4d";
+            kayitSifreInput.classList.add("hatali-input");
+            kayitSifreTekrarInput.classList.add("hatali-input");
+            return;
+        }
+        const kullanicilar = kullanicilariGetir();
+        const ayniAdVarMi = kullanicilar.some(function (k) {
+            return k.kullaniciAdi.toLowerCase() === ad.toLowerCase();
+        });
+        if (ayniAdVarMi) {
+            kayitMesaj.textContent = "Bu kullanıcı adı zaten alınmış!";
+            kayitMesaj.style.color = "#c05a4d";
+            kayitKullaniciInput.classList.add("hatali-input");
+            return;
+        }
+        kullanicilar.push({
+            kullaniciAdi: ad,
+            sifre: sifre,
+            avatar: "",
+            liste: [],
+            favoriler: []
+        });
+        kullanicilariKaydet(kullanicilar);
+        localStorage.setItem("aniwmaAktifKullanici", ad);
+        kayitMesaj.textContent = "";
+        kayitKullaniciInput.value = "";
+        kayitSifreInput.value = "";
+        kayitSifreTekrarInput.value = "";
+        ekraniGuncelle();
+    });
     cikisButon.addEventListener("click", function () {
-        localStorage.removeItem("aniwmaGiris");
+        localStorage.removeItem("aniwmaAktifKullanici");
         sifreMesaj.textContent = "";
+        if (avatarMesaj) {
+            avatarMesaj.textContent = "";
+        }
         ekraniGuncelle();
     });
 }
 if (sifreForm) {
     sifreForm.addEventListener("submit", function (event) {
         event.preventDefault();
+        const aktif = aktifKullaniciyiGetir();
+        if (!aktif) {
+            return;
+        }
         const girilenSifre = sifreInput.value;
         sifreInput.classList.remove("hatali-input");
         if (girilenSifre.trim() === "") {
@@ -524,7 +699,8 @@ if (sifreForm) {
             sifreMesaj.style.color = "#c05a4d";
             sifreInput.classList.add("hatali-input");
         } else {
-            localStorage.setItem("aniwmaSifre", girilenSifre);
+            aktif.sifre = girilenSifre;
+            aktifKullaniciyiGuncelle(aktif);
             sifreMesaj.textContent = "Şifreniz başarıyla güncellendi.";
             sifreMesaj.style.color = "#2e7d32";
             sifreInput.value = "";
@@ -535,8 +711,8 @@ const animeBaslik = document.getElementById("animeBaslik");
 if (animeBaslik) {
     const urlParametreleri = new URLSearchParams(window.location.search);
     const secilenAnahtar = urlParametreleri.get("anime") || "frieren";
-    const secilenAnime = animeVerileri[secilenAnahtar] || animeVerileri.frieren;
-
+    const aktifAnimeAnahtari = animeVerileri[secilenAnahtar] ? secilenAnahtar : "frieren";
+    const secilenAnime = animeVerileri[aktifAnimeAnahtari];
     animeBaslik.textContent = secilenAnime.ad;
     document.getElementById("animeAciklama").textContent = secilenAnime.aciklama;
     document.getElementById("tabloStudyo").textContent = secilenAnime.studyo;
@@ -544,16 +720,64 @@ if (animeBaslik) {
     document.getElementById("tabloYil").textContent = secilenAnime.yil;
     document.getElementById("tabloDurum").textContent = secilenAnime.durum;
     document.getElementById("tabloPuan").textContent = secilenAnime.puan;
-
     const animeResim = document.getElementById("animeResim");
     if (animeResim) {
         animeResim.src = secilenAnime.resim;
         animeResim.alt = secilenAnime.ad;
     }
-
     const bolumAlani = document.getElementById("bolum");
     if (bolumAlani) {
         bolumAlani.max = secilenAnime.bolum;
+    }
+    const favoriButon = document.getElementById("favoriButon");
+    const favoriMesaj = document.getElementById("favoriMesaj");
+    if (favoriButon) {
+        function favoriButonGuncelle() {
+            const aktif = aktifKullaniciyiGetir();
+            const favorideMi = aktif && Array.isArray(aktif.favoriler) && aktif.favoriler.includes(aktifAnimeAnahtari);
+            if (favorideMi) {
+                favoriButon.innerHTML = '<span class="kalp-ikon">&#9829;</span> Favorilerden Çıkar';
+                favoriButon.classList.add("favoride");
+            } else {
+                favoriButon.innerHTML = '<span class="kalp-ikon">&#9825;</span> Favorilere Ekle';
+                favoriButon.classList.remove("favoride");
+            }
+        }
+        favoriButonGuncelle();
+        favoriButon.addEventListener("click", function () {
+            const aktif = aktifKullaniciyiGetir();
+            if (!aktif) {
+                favoriMesaj.textContent = "Favorilere eklemek için önce profil sayfasından giriş yapmalısınız!";
+                favoriMesaj.style.color = "#c05a4d";
+                return;
+            }
+
+            if (!Array.isArray(aktif.favoriler)) {
+                aktif.favoriler = [];
+            }
+
+            if (aktif.favoriler.includes(aktifAnimeAnahtari)) {
+                aktif.favoriler = aktif.favoriler.filter(function (anahtar) {
+                    return anahtar !== aktifAnimeAnahtari;
+                });
+                aktifKullaniciyiGuncelle(aktif);
+                favoriButonGuncelle();
+                favoriMesaj.textContent = "Anime favorilerinizden çıkarıldı.";
+                favoriMesaj.style.color = "#4a5759";
+            } else {
+                if (aktif.favoriler.length >= 10) {
+                    favoriMesaj.textContent = "En fazla 10 animeyi favorilerinize ekleyebilirsiniz!";
+                    favoriMesaj.style.color = "#c05a4d";
+                    return;
+                }
+
+                aktif.favoriler.push(aktifAnimeAnahtari);
+                aktifKullaniciyiGuncelle(aktif);
+                favoriButonGuncelle();
+                favoriMesaj.textContent = `Anime favorilerinize eklendi! (${aktif.favoriler.length}/10)`;
+                favoriMesaj.style.color = "#2e7d32";
+            }
+        });
     }
 }
 const detayForm = document.getElementById("detayForm");
@@ -571,6 +795,11 @@ if (detayForm) {
     });
     detayForm.addEventListener("submit", function (event) {
         event.preventDefault();
+        if (!aktifKullaniciyiGetir()) {
+            detayMesaj.textContent = "Listeye anime eklemek için önce profil sayfasından giriş yapmalısınız!";
+            detayMesaj.style.color = "#c05a4d";
+            return;
+        }
         bolumInput.classList.remove("hatali-input");
         puanSecim.classList.remove("hatali-input");
         const durum = durumSecim.value;
@@ -632,22 +861,6 @@ if (detayForm) {
         detayMesaj.style.color = "#2e7d32";
     });
 }
-const varsayilanListe = [
-    { ad: "Frieren: Beyond Journey's End", durum: "Tamamlandı", bolum: 28, puan: "10" },
-    { ad: "Attack on Titan", durum: "Tamamlandı", bolum: 25, puan: "9" },
-    { ad: "K-On!", durum: "İzliyorum", bolum: 8, puan: "8" }
-];
-function listeyiGetir() {
-    const kayitliVeri = localStorage.getItem("aniwmaListe");
-    if (kayitliVeri) {
-        return JSON.parse(kayitliVeri);
-    }
-    localStorage.setItem("aniwmaListe", JSON.stringify(varsayilanListe));
-    return JSON.parse(localStorage.getItem("aniwmaListe"));
-}
-function listeyiKaydet(liste) {
-    localStorage.setItem("aniwmaListe", JSON.stringify(liste));
-}
 function profilIstatistikleriniGuncelle() {
     const toplamSpan = document.getElementById("istatistikToplam");
     const tamamlananSpan = document.getElementById("istatistikTamamlanan");
@@ -678,7 +891,130 @@ function profilIstatistikleriniGuncelle() {
     bolumSpan.textContent = toplamBolum;
     ortalamaSpan.textContent = puanliSayisi > 0 ? (puanToplami / puanliSayisi).toFixed(1) : "-";
 }
-profilIstatistikleriniGuncelle();
+function favorileriEkranaCiz() {
+    const favoriListesi = document.getElementById("favoriListesi");
+    const favoriSayisi = document.getElementById("favoriSayisi");
+    if (!favoriListesi || !favoriSayisi) {
+        return;
+    }
+    const aktif = aktifKullaniciyiGetir();
+    const favoriler = aktif && Array.isArray(aktif.favoriler) ? aktif.favoriler : [];
+    favoriSayisi.textContent = favoriler.length;
+    favoriListesi.innerHTML = "";
+    if (favoriler.length === 0) {
+        favoriListesi.innerHTML = "<p>Henüz favori anime eklemediniz.</p>";
+        return;
+    }
+    favoriler.forEach(function (anahtar) {
+        const anime = animeVerileri[anahtar];
+        if (!anime) {
+            return;
+        }
+        const li = document.createElement("li");
+        li.innerHTML = `
+            <a href="detay.html?anime=${anahtar}">
+                <img src="${anime.resim}" alt="${anime.ad}">
+                <br><strong>${anime.ad}</strong>
+            </a>
+        `;
+        favoriListesi.appendChild(li);
+    });
+}
+function profilAvatariniGuncelle() {
+    const avatarImg = document.getElementById("profilAvatarImg");
+    const avatarHarf = document.getElementById("profilAvatarHarf");
+    if (!avatarImg || !avatarHarf) {
+        return;
+    }
+    const aktif = aktifKullaniciyiGetir();
+    if (!aktif) {
+        return;
+    }
+    if (aktif.avatar) {
+        avatarImg.src = aktif.avatar;
+        avatarImg.classList.remove("gizli");
+        avatarHarf.classList.add("gizli");
+        if (avatarKaldir) {
+            avatarKaldir.classList.remove("gizli");
+        }
+    } else {
+        avatarImg.src = "";
+        avatarImg.classList.add("gizli");
+        avatarHarf.textContent = aktif.kullaniciAdi.charAt(0).toUpperCase();
+        avatarHarf.classList.remove("gizli");
+        if (avatarKaldir) {
+            avatarKaldir.classList.add("gizli");
+        }
+    }
+}
+if (avatarInput) {
+    avatarInput.addEventListener("change", function () {
+        const dosya = avatarInput.files[0];
+        if (!dosya) {
+            return;
+        }
+        if (!dosya.type.startsWith("image/")) {
+            avatarMesaj.textContent = "Lütfen sadece görsel dosyası (JPG, PNG, WEBP) seçin!";
+            avatarMesaj.style.color = "#c05a4d";
+            avatarInput.value = "";
+            return;
+        }
+        if (dosya.size > 5 * 1024 * 1024) {
+            avatarMesaj.textContent = "Dosya boyutu en fazla 5 MB olabilir!";
+            avatarMesaj.style.color = "#c05a4d";
+            avatarInput.value = "";
+            return;
+        }
+        const okuyucu = new FileReader();
+        okuyucu.onload = function (event) {
+            const resim = new Image();
+            resim.onload = function () {
+                const boyut = 250;
+                const canvas = document.createElement("canvas");
+                canvas.width = boyut;
+                canvas.height = boyut;
+                const ctx = canvas.getContext("2d");
+                const minKenar = Math.min(resim.width, resim.height);
+                const baslangicX = (resim.width - minKenar) / 2;
+                const baslangicY = (resim.height - minKenar) / 2;
+                ctx.drawImage(resim, baslangicX, baslangicY, minKenar, minKenar, 0, 0, boyut, boyut);
+                const kucultulmusVeri = canvas.toDataURL("image/jpeg", 0.8);
+                const aktif = aktifKullaniciyiGetir();
+                if (!aktif) {
+                    return;
+                }
+                try {
+                    aktif.avatar = kucultulmusVeri;
+                    aktifKullaniciyiGuncelle(aktif);
+                    profilAvatariniGuncelle();
+                    avatarMesaj.textContent = "Profil fotoğrafınız güncellendi.";
+                    avatarMesaj.style.color = "#2e7d32";
+                } catch (hata) {
+                    avatarMesaj.textContent = "Tarayıcı depolama alanı dolu olduğu için fotoğraf kaydedilemedi!";
+                    avatarMesaj.style.color = "#c05a4d";
+                }
+                avatarInput.value = "";
+            };
+            resim.src = event.target.result;
+        };
+        okuyucu.readAsDataURL(dosya);
+    });
+}
+if (avatarKaldir) {
+    avatarKaldir.addEventListener("click", function () {
+        const aktif = aktifKullaniciyiGetir();
+        if (!aktif) {
+            return;
+        }
+
+        aktif.avatar = "";
+        aktifKullaniciyiGuncelle(aktif);
+        profilAvatariniGuncelle();
+        avatarMesaj.textContent = "Profil fotoğrafı kaldırıldı.";
+        avatarMesaj.style.color = "#4a5759";
+    });
+}
+
 const izlemeListesi = document.querySelector(".izlemelistesi");
 const duzenleModal = document.getElementById("duzenleModal");
 const modalForm = document.getElementById("modalForm");
@@ -702,6 +1038,10 @@ function animeMaxBolumBul(animeAdi) {
 }
 if (izlemeListesi) {
     function listeyiEkranaCiz() {
+        if (!aktifKullaniciyiGetir()) {
+            izlemeListesi.innerHTML = `<p>İzleme listenizi görmek için önce <a href="profil.html" class="gerilink">giriş yapmalısınız</a>.</p>`;
+            return;
+        }
         const guncelListe = listeyiGetir();
         izlemeListesi.innerHTML = "";
         if (guncelListe.length === 0) {
