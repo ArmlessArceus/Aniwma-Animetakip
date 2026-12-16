@@ -39,15 +39,18 @@
     <div id="duzenleModal" class="modal-arka">
         <div class="modal-kutu">
             <h3 id="modalAnimeAdi">Anime Düzenle</h3>
-            <form id="modalForm" class="ayarform">
+            <form id="modalForm" class="ayarform" novalidate>
                 <label for="modalDurum">İzleme Durumu:</label>
                 <select id="modalDurum">
                     <option value="Tamamlandı">Tamamlandı</option>
                     <option value="İzliyorum">İzliyorum</option>
                     <option value="İzlemeyi Planlıyorum">İzlemeyi Planlıyorum</option>
                 </select>
+                <label for="modalBolum">İzlenen Bölüm:</label>
+                <input type="number" id="modalBolum" min="0">
                 <label for="modalPuan">Puan (1-10):</label>
-                <input type="number" id="modalPuan" min="1" max="10" required>
+                <input type="number" id="modalPuan" min="1" max="10">
+                <p id="modalMesaj"></p>
                 <div class="listebuton" style="margin-top: 10px;">
                     <button type="submit" class="buton">Kaydet</button>
                     <button type="button" id="modalIptal" class="buton silbuton">İptal</button>

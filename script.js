@@ -427,12 +427,9 @@ if (donemSecimi) {
     function donemiListele() {
         const secilenDeger = donemSecimi.value;
         const secilenMetin = donemSecimi.options[donemSecimi.selectedIndex].text;
-
         donemBaslik.textContent = "Seçilen Dönem: " + secilenMetin;
         donemListesi.innerHTML = "";
-
         const animeAnahtarlari = donemselAnimeler[secilenDeger] || [];
-
         animeAnahtarlari.forEach(function (anahtar) {
             const anime = animeVerileri[anahtar];
             if (!anime) {
@@ -449,7 +446,6 @@ if (donemSecimi) {
             donemListesi.appendChild(li);
         });
     }
-
     donemiListele();
     donemSecimi.addEventListener("change", donemiListele);
 }
@@ -652,29 +648,66 @@ function listeyiGetir() {
 function listeyiKaydet(liste) {
     localStorage.setItem("aniwmaListe", JSON.stringify(liste));
 }
+function profilIstatistikleriniGuncelle() {
+    const toplamSpan = document.getElementById("istatistikToplam");
+    const tamamlananSpan = document.getElementById("istatistikTamamlanan");
+    const bolumSpan = document.getElementById("istatistikBolum");
+    const ortalamaSpan = document.getElementById("istatistikOrtalama");
+    if (!toplamSpan || !tamamlananSpan || !bolumSpan || !ortalamaSpan) {
+        return;
+    }
+    const guncelListe = listeyiGetir();
+    const toplamAnime = guncelListe.length;
+    let tamamlananSayisi = 0;
+    let toplamBolum = 0;
+    let puanToplami = 0;
+    let puanliSayisi = 0;
+    guncelListe.forEach(function (anime) {
+        if (anime.durum === "Tamamlandı") {
+            tamamlananSayisi += 1;
+        }
+        toplamBolum += Number(anime.bolum) || 0;
+        const puanSayi = Number(anime.puan);
+        if (!isNaN(puanSayi) && puanSayi > 0) {
+            puanToplami += puanSayi;
+            puanliSayisi += 1;
+        }
+    });
+    toplamSpan.textContent = toplamAnime;
+    tamamlananSpan.textContent = tamamlananSayisi;
+    bolumSpan.textContent = toplamBolum;
+    ortalamaSpan.textContent = puanliSayisi > 0 ? (puanToplami / puanliSayisi).toFixed(1) : "-";
+}
+profilIstatistikleriniGuncelle();
 const izlemeListesi = document.querySelector(".izlemelistesi");
 const duzenleModal = document.getElementById("duzenleModal");
 const modalForm = document.getElementById("modalForm");
 const modalAnimeAdi = document.getElementById("modalAnimeAdi");
 const modalDurum = document.getElementById("modalDurum");
+const modalBolum = document.getElementById("modalBolum");
 const modalPuan = document.getElementById("modalPuan");
+const modalMesaj = document.getElementById("modalMesaj");
 const modalIptal = document.getElementById("modalIptal");
 const silModal = document.getElementById("silModal");
 const silMesaj = document.getElementById("silMesaj");
 const silOnay = document.getElementById("silOnay");
 const silIptal = document.getElementById("silIptal");
-let duzenlenenSatir = null;
-let silinecekSatir = null;
+let duzenlenenAnimeAdi = null;
+let silinecekAnimeAdi = null;
+function animeMaxBolumBul(animeAdi) {
+    const bulunan = Object.values(animeVerileri).find(function (anime) {
+        return anime.ad === animeAdi;
+    });
+    return bulunan ? bulunan.bolum : null;
+}
 if (izlemeListesi) {
     function listeyiEkranaCiz() {
         const guncelListe = listeyiGetir();
         izlemeListesi.innerHTML = "";
-
         if (guncelListe.length === 0) {
             izlemeListesi.innerHTML = "<p>İzleme listenizde henüz anime bulunmuyor.</p>";
             return;
         }
-
         guncelListe.forEach(function (anime) {
             const li = document.createElement("li");
             li.innerHTML = `
@@ -690,58 +723,141 @@ if (izlemeListesi) {
         });
     }
     listeyiEkranaCiz();
+    modalDurum.addEventListener("change", function () {
+        if (modalDurum.value === "Tamamlandı" && modalBolum.max) {
+            modalBolum.value = modalBolum.max;
+        } else if (modalDurum.value === "İzlemeyi Planlıyorum") {
+            modalBolum.value = 0;
+        }
+    });
     izlemeListesi.addEventListener("click", function (event) {
         const tiklanan = event.target;
         if (tiklanan.classList.contains("silbuton")) {
-            silinecekSatir = tiklanan.closest("li");
-            const animeAdi = silinecekSatir.querySelector("strong").textContent;
-            silMesaj.innerHTML = `<strong>${animeAdi}</strong> animesini listenizden silmek istediğinize emin misiniz?`;
+            const satir = tiklanan.closest("li");
+            silinecekAnimeAdi = satir.querySelector("strong").textContent;
+            silMesaj.innerHTML = `<strong>${silinecekAnimeAdi}</strong> animesini listenizden silmek istediğinize emin misiniz?`;
             silModal.classList.add("acik");
-        }
-        else if (tiklanan.classList.contains("buton") && tiklanan.textContent === "Düzenle") {
-            duzenlenenSatir = tiklanan.closest("li");
-            const animeAdi = duzenlenenSatir.querySelector("strong").textContent;
+        } else if (tiklanan.classList.contains("buton") && tiklanan.textContent === "Düzenle") {
+            const satir = tiklanan.closest("li");
+            const animeAdi = satir.querySelector("strong").textContent;
+            const guncelListe = listeyiGetir();
+            const secilenKayit = guncelListe.find(function (anime) {
+                return anime.ad === animeAdi;
+            });
+            if (!secilenKayit) {
+                return;
+            }
+            duzenlenenAnimeAdi = animeAdi;
             modalAnimeAdi.textContent = animeAdi;
-            modalPuan.value = "";
+            modalDurum.value = secilenKayit.durum;
+            modalBolum.value = secilenKayit.bolum;
+            modalPuan.value = secilenKayit.puan === "Belirtilmedi" ? "" : secilenKayit.puan;
+            const maxBolum = animeMaxBolumBul(animeAdi);
+            if (maxBolum) {
+                modalBolum.max = maxBolum;
+            } else {
+                modalBolum.removeAttribute("max");
+            }
+            modalBolum.classList.remove("hatali-input");
+            modalPuan.classList.remove("hatali-input");
+            modalMesaj.textContent = "";
             duzenleModal.classList.add("acik");
         }
     });
     modalForm.addEventListener("submit", function (event) {
         event.preventDefault();
-        if (duzenlenenSatir) {
-            const animeAdi = duzenlenenSatir.querySelector("strong").textContent;
-            const bilgiAlani = duzenlenenSatir.querySelector(".listebilgi");
-            bilgiAlani.innerHTML = `<strong>${animeAdi}</strong> - ${modalDurum.value} (Puan: ${modalPuan.value})`;
-            duzenleModal.classList.remove("acik");
-            duzenlenenSatir = null;
+        if (!duzenlenenAnimeAdi) {
+            return;
         }
+        modalBolum.classList.remove("hatali-input");
+        modalPuan.classList.remove("hatali-input");
+        modalMesaj.textContent = "";
+        const durum = modalDurum.value;
+        const bolumDeger = modalBolum.value.trim();
+        const bolumSayi = Number(bolumDeger);
+        const maxBolum = animeMaxBolumBul(duzenlenenAnimeAdi);
+        const puanDeger = modalPuan.value.trim();
+        const puanSayi = Number(puanDeger);
+        if (bolumDeger === "" || isNaN(bolumSayi) || bolumSayi < 0) {
+            modalMesaj.textContent = "Lütfen geçerli bir bölüm sayısı girin!";
+            modalMesaj.style.color = "#c05a4d";
+            modalBolum.classList.add("hatali-input");
+            return;
+        }
+        if (maxBolum && bolumSayi > maxBolum) {
+            modalMesaj.textContent = `Bölüm sayısı 0 ile ${maxBolum} arasında olmalıdır!`;
+            modalMesaj.style.color = "#c05a4d";
+            modalBolum.classList.add("hatali-input");
+            return;
+        }
+        if (durum === "Tamamlandı" && maxBolum && bolumSayi < maxBolum) {
+            modalMesaj.textContent = `Tamamlanan bir animede bölüm sayısı ${maxBolum} olmalıdır!`;
+            modalMesaj.style.color = "#c05a4d";
+            modalBolum.classList.add("hatali-input");
+            return;
+        }
+        if (durum === "İzlemeyi Planlıyorum" && bolumSayi > 0) {
+            modalMesaj.textContent = "Henüz izlemediğiniz bir animede bölüm sayısı 0 olmalıdır!";
+            modalMesaj.style.color = "#c05a4d";
+            modalBolum.classList.add("hatali-input");
+            return;
+        }
+        if (durum === "Tamamlandı" && puanDeger === "") {
+            modalMesaj.textContent = "Tamamladığınız animeye lütfen bir puan verin!";
+            modalMesaj.style.color = "#c05a4d";
+            modalPuan.classList.add("hatali-input");
+            return;
+        }
+        if (puanDeger !== "" && (isNaN(puanSayi) || puanSayi < 1 || puanSayi > 10)) {
+            modalMesaj.textContent = "Puan 1 ile 10 arasında olmalıdır!";
+            modalMesaj.style.color = "#c05a4d";
+            modalPuan.classList.add("hatali-input");
+            return;
+        }
+        const guncelListe = listeyiGetir();
+        const hedefAnime = guncelListe.find(function (anime) {
+            return anime.ad === duzenlenenAnimeAdi;
+        });
+        if (hedefAnime) {
+            hedefAnime.durum = durum;
+            hedefAnime.bolum = bolumSayi;
+            hedefAnime.puan = puanDeger === "" ? "Belirtilmedi" : String(puanSayi);
+            listeyiKaydet(guncelListe);
+            listeyiEkranaCiz();
+        }
+        duzenleModal.classList.remove("acik");
+        duzenlenenAnimeAdi = null;
     });
     modalIptal.addEventListener("click", function () {
         duzenleModal.classList.remove("acik");
+        duzenlenenAnimeAdi = null;
     });
     duzenleModal.addEventListener("click", function (event) {
         if (event.target === duzenleModal) {
             duzenleModal.classList.remove("acik");
+            duzenlenenAnimeAdi = null;
         }
     });
     silOnay.addEventListener("click", function () {
-        if (silinecekSatir) {
-            silinecekSatir.remove();
-            silinecekSatir = null;
+        if (silinecekAnimeAdi) {
+            const guncelListe = listeyiGetir();
+            const yeniListe = guncelListe.filter(function (anime) {
+                return anime.ad !== silinecekAnimeAdi;
+            });
+            listeyiKaydet(yeniListe);
+            listeyiEkranaCiz();
+            silinecekAnimeAdi = null;
             silModal.classList.remove("acik");
-            if (izlemeListesi.children.length === 0) {
-                izlemeListesi.innerHTML = "<p>İzleme listenizde henüz anime bulunmuyor.</p>";
-            }
         }
     });
     silIptal.addEventListener("click", function () {
         silModal.classList.remove("acik");
-        silinecekSatir = null;
+        silinecekAnimeAdi = null;
     });
     silModal.addEventListener("click", function (event) {
         if (event.target === silModal) {
             silModal.classList.remove("acik");
-            silinecekSatir = null;
+            silinecekAnimeAdi = null;
         }
     });
 }
