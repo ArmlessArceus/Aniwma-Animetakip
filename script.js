@@ -1,7 +1,7 @@
 const donemselAnimeler = {
     ilk2026: ["atelier", "rezero4", "koorinojouheki","nippons","marriagetoxin","tsuew2"],
     yaz2026: ["superfutari", "yanineko", "bleachkashintan","youjosenki2","kimigshinu","tenmakunojaadugar"],
-    son2026: ["kusuriya3", "aonoh2", "blackc2","hotarunoyomeiri"],
+    son2026: ["kusuriya3", "aonoh2", "blackc2","hotarunoyomeiri","fooln"],
     kis2026: ["kininatteruhito", "oshinoko3", "frieren2","fatesfake","jigoraku2"]
 };
 
@@ -258,7 +258,7 @@ const animeVerileri = {
         puan: "7.55"
     },
     tsuew2: {
-        ad: "Tsue to Tsurugi no Wistoria Season 2",
+        ad: "Tsue to Tsurugi no Wistoria 2. Sezon",
         resim: "https://cdn.myanimelist.net/images/anime/1190/155788.jpg",
         aciklama: "Hiç büyü yeteneği olmamasına rağmen kılıç ustalığıyla büyü akademisinde zirveye tırmanmaya çalışan Will Serfort'un yeni sınavları.",
         studyo: "Actas / Bandai Namco Pictures",
@@ -367,6 +367,16 @@ const animeVerileri = {
         durum: "Devam Ediyor",
         puan: "7.73"
     },
+    fooln:{
+        ad: "Fool Night",
+        resim: "https://cdn.myanimelist.net/images/anime/1565/160885.jpg",
+        aciklama: "Güneşin kalın bulutlarla kaplandığı ve bitkilerin yok olduğu karanlık bir gelecekte, çaresizlik içinde bitkiye dönüştürülme işlemine giren Toshiro'nun bitkilerin sesini duymasıyla başlayan gizemli hikayesi.",
+        studyo: "Sunrise, Shaft",
+        bolum: 12,
+        yil: "2026",
+        durum: "Tamamlandı",
+        puan: "8.29",
+    },
     kininatteruhito: {
         ad: "Kininatteru Hito ga Otoko ja Nakatta",
         resim: "https://cdn.myanimelist.net/images/anime/1892/158854.jpg",
@@ -416,7 +426,127 @@ const animeVerileri = {
         yil: "2026",
         durum: "Tamamlandı",
         puan: "8.15"
-    }
+    },
+    oshinoko: {
+        ad: "[Oshi no Ko]",
+        resim: "https://cdn.myanimelist.net/images/anime/1812/134736.jpg",
+        aciklama: "Ünlü idol Ai Hoshino'nun ikiz çocukları olarak yeniden doğan Aqua ve Ruby'nin, eğlence dünyasının parıltılı ama acımasız perde arkasındaki hikayesi.",
+        studyo: "Doga Kobo",
+        bolum: 11,
+        yil: "2023",
+        durum: "Tamamlandı",
+        puan: "8.52"
+    },
+    nana: {
+        ad: "Nana",
+        resim: "https://cdn.myanimelist.net/images/anime/2/11232.jpg",
+        aciklama: "Aynı ismi taşıyan ancak karakterleri tamamen zıt iki genç kadının, Tokyo'da aynı evi paylaşarak müzik, aşk ve hayallerinin peşinden koşması.",
+        studyo: "Madhouse",
+        bolum: 47,
+        yil: "2006",
+        durum: "Tamamlandı",
+        puan: "8.58"
+    },
+    nineoneday: {
+        ad: "91 Days",
+        resim: "https://cdn.myanimelist.net/images/anime/13/80515.jpg",
+        aciklama: "İçki yasağı döneminde ailesini mafya saldırısında kaybeden Angelo'nun, yıllar sonra intikam almak için Vanetti ailesinin içine sızmasını anlatan suç dramı.",
+        studyo: "Shuka",
+        bolum: 12,
+        yil: "2016",
+        durum: "Tamamlandı",
+        puan: "7.82"
+    },
+    clannadas: {
+        ad: "Clannad: After Story",
+        resim: "https://cdn.myanimelist.net/images/anime/1299/110774.jpg",
+        aciklama: "Liseden mezun olan Tomoya ve Nagisa'nın yetişkinlik hayatının zorluklarına, aile bağlarına ve hayatın acı tatlı sınavlarına karşı verdiği duygusal mücadele.",
+        studyo: "Kyoto Animation",
+        bolum: 24,
+        yil: "2008",
+        durum: "Tamamlandı",
+        puan: "8.93"
+    },
+    kon2: {
+        ad: "K-On!!",
+        resim: "https://cdn.myanimelist.net/images/anime/12/76121.jpg",
+        aciklama: "Lise son sınıfa geçen Yui ve hafif müzik kulübü arkadaşlarının, mezuniyet öncesinde birlikte geçirdikleri son yılın müzik, çay ve dostluk dolu anıları.",
+        studyo: "Kyoto Animation",
+        bolum: 26,
+        yil: "2010",
+        durum: "Tamamlandı",
+        puan: "8.19"
+    },
+    bocchitrock: {
+        ad: "Bocchi The Rock!",
+        resim: "https://cdn.myanimelist.net/images/anime/1448/127956.jpg",
+        aciklama: "Aşırı sosyal kaygısı yüzünden odasında tek başına gitar çalan Hitori 'Bocchi' Gotoh'nun, Kessoku Band grubuna katılarak sahneye ve dostluğa adım atması.",
+        studyo: "CloverWorks",
+        bolum: 12,
+        yil: "2022",
+        durum: "Tamamlandı",
+        puan: "8.72"
+    },
+    perfectblue: {
+        ad: "Perfect Blue",
+        resim: "https://cdn.myanimelist.net/images/anime/1254/134212.jpg",
+        aciklama: "Pop idolü kariyerini bırakıp oyunculuğa geçen Mima'nın, saplantılı bir takipçi ve artan baskılar yüzünden gerçeklik ile yanılsama arasındaki çizgiyi kaybetmesi.",
+        studyo: "Madhouse",
+        bolum: 1,
+        yil: "1998",
+        durum: "Tamamlandı",
+        puan: "8.56"
+    },
+    violet: {
+        ad: "Violet Evergarden",
+        resim: "https://cdn.myanimelist.net/images/anime/1795/95088.jpg",
+        aciklama: "Savaşta yalnızca bir araç olarak yetiştirilen Violet'in, başkalarının duygularını mektuplara döken bir mektup yazarı olarak 'seni seviyorum' sözünün anlamını araması.",
+        studyo: "Kyoto Animation",
+        bolum: 13,
+        yil: "2018",
+        durum: "Tamamlandı",
+        puan: "8.70"
+    },
+    kusuriya: {
+        ad: "Kusuriya no Hitorigoto",
+        resim: "https://cdn.myanimelist.net/images/anime/1708/138033.jpg",
+        aciklama: "Eczacılığa ve zehirlere tutkuyla bağlı genç Maomao'nun, kaçırılıp satıldığı imparatorluk sarayında gizemli vakaları kıvrak zekasıyla çözmeye başlaması.",
+        studyo: "TOHO animation STUDIO",
+        bolum: 24,
+        yil: "2023",
+        durum: "Tamamlandı",
+        puan: "8.83"
+    },
+    takopii: {
+        ad: "Takopii no Genzai",
+        resim: "https://cdn.myanimelist.net/images/anime/1182/149879.jpg",
+        aciklama: "İnsanlara mutluluk getirmek için dünyaya gelen saf uzaylı Takopii'nin, zorbalık ve ağır bir aile dramıyla boğuşan küçük Shizuka'yı gülümsetme çabasının sarsıcı hikayesi.",
+        studyo: "Enishiya",
+        bolum: 6,
+        yil: "2025",
+        durum: "Tamamlandı",
+        puan: "8.73"
+    },
+    shigatsu: {
+        ad: "Shigatsu wa Kimi no Uso",
+        resim: "https://cdn.myanimelist.net/images/anime/1405/143284.jpg",
+        aciklama: "Annesinin kaybından sonra piyanonun sesini duyamaz hale gelen dahi piyanist Kousei'nin, özgür ruhlu kemancı Kaori ile tanışarak müziğe ve hayata yeniden renk katması.",
+        studyo: "A-1 Pictures",
+        bolum: 22,
+        yil: "2014",
+        durum: "Tamamlandı",
+        puan: "8.64"
+    },
+    kakushigoto: {
+        ad: "Kakushigoto",
+        resim: "https://cdn.myanimelist.net/images/anime/1048/128385.jpg",
+        aciklama: "Kızının kendisinden utanmaması için biraz müstehcen bir manga çizeri olduğunu ondan gizlemeye çalışan sevgi dolu baba Kakushi Goto'nun komik ve sıcak günleri.",
+        studyo: "Ajia-do",
+        bolum: 12,
+        yil: "2020",
+        durum: "Tamamlandı",
+        puan: "7.96"
+    },
 };
 
 
@@ -506,6 +636,38 @@ function listeyiKaydet(liste) {
     aktif.liste = liste;
     aktifKullaniciyiGuncelle(aktif);
 }
+function ustMenuKullaniciyiGuncelle() {
+    const profilLink = document.querySelector('nav a[href="profil.html"]');
+    if (!profilLink) {
+        return;
+    }
+    const aktif = aktifKullaniciyiGetir();
+    profilLink.textContent = "";
+    profilLink.classList.remove("nav-profil", "nav-giris");
+    if (aktif) {
+        profilLink.classList.add("nav-profil");
+        if (aktif.avatar) {
+            const img = document.createElement("img");
+            img.src = aktif.avatar;
+            img.alt = aktif.kullaniciAdi;
+            img.className = "nav-avatar";
+            profilLink.appendChild(img);
+        } else {
+            const harf = document.createElement("span");
+            harf.className = "nav-avatar nav-avatar-harf";
+            harf.textContent = aktif.kullaniciAdi.charAt(0).toUpperCase();
+            profilLink.appendChild(harf);
+        }
+        const adSpan = document.createElement("span");
+        adSpan.className = "nav-kullanici-adi";
+        adSpan.textContent = aktif.kullaniciAdi;
+        profilLink.appendChild(adSpan);
+    } else {
+        profilLink.classList.add("nav-giris");
+        profilLink.textContent = "Giriş Yap";
+    }
+}
+ustMenuKullaniciyiGuncelle();
 const girisEkrani = document.getElementById("girisEkrani");
 const kayitEkrani = document.getElementById("kayitEkrani");
 const profilIcerik = document.getElementById("profilIcerik");
@@ -552,6 +714,7 @@ if (girisEkrani && kayitEkrani && profilIcerik) {
             kayitEkrani.classList.add("gizli");
             profilIcerik.classList.add("gizli");
         }
+        ustMenuKullaniciyiGuncelle();
     }
     ekraniGuncelle();
     kayitEkraniAc.addEventListener("click", function () {
@@ -714,6 +877,7 @@ if (animeBaslik) {
     const aktifAnimeAnahtari = animeVerileri[secilenAnahtar] ? secilenAnahtar : "frieren";
     const secilenAnime = animeVerileri[aktifAnimeAnahtari];
     animeBaslik.textContent = secilenAnime.ad;
+    document.title = secilenAnime.ad + " - Aniwma";
     document.getElementById("animeAciklama").textContent = secilenAnime.aciklama;
     document.getElementById("tabloStudyo").textContent = secilenAnime.studyo;
     document.getElementById("tabloBolum").textContent = secilenAnime.bolum;
@@ -785,7 +949,43 @@ const durumSecim = document.getElementById("durum");
 const puanSecim = document.getElementById("puan");
 const bolumInput = document.getElementById("bolum");
 const detayMesaj = document.getElementById("detayMesaj");
+const detayFormBaslik = document.getElementById("detayFormBaslik");
+const detaySubmitButon = document.getElementById("detaySubmitButon");
 if (detayForm) {
+    const durumDegerHaritasi = {
+        "İzliyorum": "izliyorum",
+        "Tamamlandı": "tamamlandi",
+        "İzlemeyi Planlıyorum": "izlenecek"
+    };
+    function detayFormModunuAyarla() {
+        const mevcutAnimeAdi = document.getElementById("animeBaslik").textContent;
+        const guncelListe = listeyiGetir();
+        const mevcutKayit = guncelListe.find(function (anime) {
+            return anime.ad === mevcutAnimeAdi;
+        });
+        if (mevcutKayit) {
+            durumSecim.value = durumDegerHaritasi[mevcutKayit.durum] || "izliyorum";
+            puanSecim.value = mevcutKayit.puan === "Belirtilmedi" ? "" : String(mevcutKayit.puan);
+            bolumInput.value = mevcutKayit.bolum;
+
+            if (detayFormBaslik) {
+                detayFormBaslik.textContent = "Listemdeki Kayıt";
+            }
+            if (detaySubmitButon) {
+                detaySubmitButon.textContent = "Listeyi Güncelle";
+                detaySubmitButon.classList.add("buton-guncelle");
+            }
+        } else {
+            if (detayFormBaslik) {
+                detayFormBaslik.textContent = "Listeme Ekle";
+            }
+            if (detaySubmitButon) {
+                detaySubmitButon.textContent = "Listeye Ekle";
+                detaySubmitButon.classList.remove("buton-guncelle");
+            }
+        }
+    }
+    detayFormModunuAyarla();
     durumSecim.addEventListener("change", function () {
         if (durumSecim.value === "tamamlandi") {
             bolumInput.value = bolumInput.max;
@@ -807,7 +1007,7 @@ if (detayForm) {
         const bolumDeger = bolumInput.value.trim();
         const bolumSayi = Number(bolumDeger);
         const maxBolum = Number(bolumInput.max);
-        if (bolumDeger === "" || isNaN(bolumSayi)) {
+        if (bolumDeger === "" || isNaN(bolumSayi) || !Number.isInteger(bolumSayi)) {
             detayMesaj.textContent = "Lütfen geçerli bir bölüm sayısı girin!";
             detayMesaj.style.color = "#c05a4d";
             bolumInput.classList.add("hatali-input");
@@ -841,24 +1041,29 @@ if (detayForm) {
         const secilenPuan = puan ? puan : "Belirtilmedi";
         const mevcutAnimeAdi = document.getElementById("animeBaslik").textContent;
         const guncelListe = listeyiGetir();
-        const zatenVarMi = guncelListe.some(function (anime) {
+        const mevcutKayit = guncelListe.find(function (anime) {
             return anime.ad === mevcutAnimeAdi;
         });
-        if (zatenVarMi) {
-            detayMesaj.textContent = "Bu anime zaten izleme listenizde bulunuyor!";
-            detayMesaj.style.color = "#c05a4d";
-            return;
-        }
-        guncelListe.push({
-            ad: mevcutAnimeAdi,
-            durum: secilenDurum,
-            bolum: bolumSayi,
-            puan: secilenPuan
-        });
-        listeyiKaydet(guncelListe);
         const puanYazi = puan ? puan + "/10" : "Puan verilmedi";
-        detayMesaj.textContent = `Anime listenize eklendi! (Durum: ${secilenDurum} | Bölüm: ${bolumSayi} | Puan: ${puanYazi})`;
-        detayMesaj.style.color = "#2e7d32";
+        if (mevcutKayit) {
+            mevcutKayit.durum = secilenDurum;
+            mevcutKayit.bolum = bolumSayi;
+            mevcutKayit.puan = secilenPuan;
+            listeyiKaydet(guncelListe);
+            detayMesaj.textContent = `Listenizdeki kayıt güncellendi! (Durum: ${secilenDurum} | Bölüm: ${bolumSayi} | Puan: ${puanYazi})`;
+            detayMesaj.style.color = "#2e7d32";
+        } else {
+            guncelListe.push({
+                ad: mevcutAnimeAdi,
+                durum: secilenDurum,
+                bolum: bolumSayi,
+                puan: secilenPuan
+            });
+            listeyiKaydet(guncelListe);
+            detayFormModunuAyarla();
+            detayMesaj.textContent = `Anime listenize eklendi! (Durum: ${secilenDurum} | Bölüm: ${bolumSayi} | Puan: ${puanYazi})`;
+            detayMesaj.style.color = "#2e7d32";
+        }
     });
 }
 function profilIstatistikleriniGuncelle() {
@@ -946,6 +1151,7 @@ function profilAvatariniGuncelle() {
             avatarKaldir.classList.add("gizli");
         }
     }
+    ustMenuKullaniciyiGuncelle();
 }
 if (avatarInput) {
     avatarInput.addEventListener("change", function () {
@@ -1030,29 +1236,108 @@ const silOnay = document.getElementById("silOnay");
 const silIptal = document.getElementById("silIptal");
 let duzenlenenAnimeAdi = null;
 let silinecekAnimeAdi = null;
-function animeMaxBolumBul(animeAdi) {
-    const bulunan = Object.values(animeVerileri).find(function (anime) {
-        return anime.ad === animeAdi;
+function animeBilgisiBul(animeAdi) {
+    const eslesen = Object.entries(animeVerileri).find(function (girdi) {
+        return girdi[1].ad === animeAdi;
     });
-    return bulunan ? bulunan.bolum : null;
+    if (!eslesen) {
+        return null;
+    }
+    return { anahtar: eslesen[0], veri: eslesen[1] };
+}
+function animeMaxBolumBul(animeAdi) {
+    const bilgi = animeBilgisiBul(animeAdi);
+    return bilgi ? bilgi.veri.bolum : null;
 }
 if (izlemeListesi) {
+    const listeKontroller = document.getElementById("listeKontroller");
+    const filtreButonlari = document.querySelectorAll(".filtre-btn");
+    const listeSirala = document.getElementById("listeSirala");
+    let seciliFiltre = "Tümü";
+    let seciliSiralama = "varsayilan";
+    function puanDegeriAl(puan, bosDeger) {
+        const sayi = Number(puan);
+        if (!isNaN(sayi) && sayi > 0) {
+            return sayi;
+        }
+        return bosDeger;
+    }
+    function durumSinifiAl(durum) {
+        if (durum === "Tamamlandı") {
+            return "durum-tamamlandi";
+        }
+        if (durum === "İzliyorum") {
+            return "durum-izliyorum";
+        }
+        return "durum-plan";
+    }
     function listeyiEkranaCiz() {
         if (!aktifKullaniciyiGetir()) {
+            if (listeKontroller) {
+                listeKontroller.classList.add("gizli");
+            }
             izlemeListesi.innerHTML = `<p>İzleme listenizi görmek için önce <a href="profil.html" class="gerilink">giriş yapmalısınız</a>.</p>`;
             return;
         }
         const guncelListe = listeyiGetir();
         izlemeListesi.innerHTML = "";
         if (guncelListe.length === 0) {
+            if (listeKontroller) {
+                listeKontroller.classList.add("gizli");
+            }
             izlemeListesi.innerHTML = "<p>İzleme listenizde henüz anime bulunmuyor.</p>";
             return;
         }
-        guncelListe.forEach(function (anime) {
+        if (listeKontroller) {
+            listeKontroller.classList.remove("gizli");
+        }
+        const goruntulenenListe = guncelListe.filter(function (anime) {
+            if (seciliFiltre === "Tümü") {
+                return true;
+            }
+            return anime.durum === seciliFiltre;
+        });
+        if (seciliSiralama === "puan-azalan") {
+            goruntulenenListe.sort(function (a, b) {
+                return puanDegeriAl(b.puan, -1) - puanDegeriAl(a.puan, -1);
+            });
+        } else if (seciliSiralama === "puan-artan") {
+            goruntulenenListe.sort(function (a, b) {
+                return puanDegeriAl(a.puan, 999) - puanDegeriAl(b.puan, 999);
+            });
+        } else if (seciliSiralama === "ad-artan") {
+            goruntulenenListe.sort(function (a, b) {
+                return a.ad.localeCompare(b.ad, "tr");
+            });
+        } else if (seciliSiralama === "ad-azalan") {
+            goruntulenenListe.sort(function (a, b) {
+                return b.ad.localeCompare(a.ad, "tr");
+            });
+        }
+        if (goruntulenenListe.length === 0) {
+            izlemeListesi.innerHTML = "<p>Seçilen kategoride henüz anime bulunmuyor.</p>";
+            return;
+        }
+        goruntulenenListe.forEach(function (anime) {
+            const bilgi = animeBilgisiBul(anime.ad);
+            const detayUrl = bilgi ? `detay.html?anime=${bilgi.anahtar}` : "detay.html";
+            const afisHTML = bilgi
+                ? `<a href="${detayUrl}" class="liste-afis-link"><img src="${bilgi.veri.resim}" alt="${anime.ad}" class="liste-afis"></a>`
+                : "";
+            const bolumMetni = bilgi ? `${anime.bolum}/${bilgi.veri.bolum}` : anime.bolum;
+            const durumSinif = durumSinifiAl(anime.durum);
             const li = document.createElement("li");
             li.innerHTML = `
-                <div class="listebilgi">
-                    <strong>${anime.ad}</strong> - ${anime.durum} | Bölüm: ${anime.bolum} (Puan: ${anime.puan})
+                <div class="liste-sol">
+                    ${afisHTML}
+                    <div class="listebilgi">
+                        <a href="${detayUrl}" class="liste-baslik-link"><strong>${anime.ad}</strong></a>
+                        <div class="liste-detay">
+                            <span class="durum-etiket ${durumSinif}">${anime.durum}</span>
+                            <span>Bölüm: ${bolumMetni}</span>
+                            <span>Puan: ${anime.puan}</span>
+                        </div>
+                    </div>
                 </div>
                 <div class="listebuton">
                     <button type="button" class="buton">Düzenle</button>
@@ -1060,6 +1345,22 @@ if (izlemeListesi) {
                 </div>
             `;
             izlemeListesi.appendChild(li);
+        });
+    }
+    filtreButonlari.forEach(function (buton) {
+        buton.addEventListener("click", function () {
+            filtreButonlari.forEach(function (diger) {
+                diger.classList.remove("aktif");
+            });
+            buton.classList.add("aktif");
+            seciliFiltre = buton.getAttribute("data-filtre");
+            listeyiEkranaCiz();
+        });
+    });
+    if (listeSirala) {
+        listeSirala.addEventListener("change", function () {
+            seciliSiralama = listeSirala.value;
+            listeyiEkranaCiz();
         });
     }
     listeyiEkranaCiz();
@@ -1118,7 +1419,7 @@ if (izlemeListesi) {
         const maxBolum = animeMaxBolumBul(duzenlenenAnimeAdi);
         const puanDeger = modalPuan.value.trim();
         const puanSayi = Number(puanDeger);
-        if (bolumDeger === "" || isNaN(bolumSayi) || bolumSayi < 0) {
+        if (bolumDeger === "" || isNaN(bolumSayi) || !Number.isInteger(bolumSayi) || bolumSayi < 0) {
             modalMesaj.textContent = "Lütfen geçerli bir bölüm sayısı girin!";
             modalMesaj.style.color = "#c05a4d";
             modalBolum.classList.add("hatali-input");
@@ -1148,8 +1449,8 @@ if (izlemeListesi) {
             modalPuan.classList.add("hatali-input");
             return;
         }
-        if (puanDeger !== "" && (isNaN(puanSayi) || puanSayi < 1 || puanSayi > 10)) {
-            modalMesaj.textContent = "Puan 1 ile 10 arasında olmalıdır!";
+        if (puanDeger !== "" && (isNaN(puanSayi) || !Number.isInteger(puanSayi) || puanSayi < 1 || puanSayi > 10)) {
+            modalMesaj.textContent = "Puan 1 ile 10 arasında bir tam sayı olmalıdır!";
             modalMesaj.style.color = "#c05a4d";
             modalPuan.classList.add("hatali-input");
             return;
@@ -1200,4 +1501,69 @@ if (izlemeListesi) {
             silinecekAnimeAdi = null;
         }
     });
+}
+const animeArama = document.getElementById("animeArama");
+const aramaTemizle = document.getElementById("aramaTemizle");
+const populerListe = document.getElementById("populerListe");
+const populerBaslik = document.getElementById("populerBaslik");
+if (animeArama && populerListe && populerBaslik) {
+    const varsayilanPopulerHTML = populerListe.innerHTML;
+    function aramaMetniniNormalizeEt(metin) {
+        return metin
+            .replace(/İ/g, "i")
+            .replace(/I/g, "i")
+            .replace(/ı/g, "i")
+            .toLowerCase();
+    }
+    function aramayiSifirla() {
+        populerBaslik.textContent = "Popüler Animeler";
+        populerListe.innerHTML = varsayilanPopulerHTML;
+    }
+    animeArama.addEventListener("input", function () {
+        const hamDeger = animeArama.value;
+        const aranan = aramaMetniniNormalizeEt(hamDeger.trim());
+        if (aramaTemizle) {
+            if (hamDeger.length > 0) {
+                aramaTemizle.classList.remove("gizli");
+            } else {
+                aramaTemizle.classList.add("gizli");
+            }
+        }
+        if (aranan === "") {
+            aramayiSifirla();
+            return;
+        }
+        const eslesenler = Object.entries(animeVerileri).filter(function (girdi) {
+            const anime = girdi[1];
+            const adUyuyor = aramaMetniniNormalizeEt(anime.ad).includes(aranan);
+            const studyoUyuyor = aramaMetniniNormalizeEt(anime.studyo).includes(aranan);
+            return adUyuyor || studyoUyuyor;
+        });
+        populerBaslik.textContent = `Arama Sonuçları (${eslesenler.length})`;
+        populerListe.innerHTML = "";
+        if (eslesenler.length === 0) {
+            populerListe.innerHTML = "<p>Aradığınız kritere uygun anime bulunamadı.</p>";
+            return;
+        }
+        eslesenler.forEach(function (girdi) {
+            const anahtar = girdi[0];
+            const anime = girdi[1];
+            const li = document.createElement("li");
+            li.innerHTML = `
+                <a href="detay.html?anime=${anahtar}">
+                    <img src="${anime.resim}" alt="${anime.ad}" width="150" height="210">
+                    <br><strong>${anime.ad}</strong>
+                </a>
+            `;
+            populerListe.appendChild(li);
+        });
+    });
+    if (aramaTemizle) {
+        aramaTemizle.addEventListener("click", function () {
+            animeArama.value = "";
+            aramaTemizle.classList.add("gizli");
+            aramayiSifirla();
+            animeArama.focus();
+        });
+    }
 }

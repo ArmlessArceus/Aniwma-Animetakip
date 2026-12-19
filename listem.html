@@ -33,6 +33,24 @@
         </div>
         <section class="profilkarti">
             <h2>İzleme listesi</h2>
+            <div id="listeKontroller" class="liste-kontroller">
+                <div class="filtre-butonlari">
+                    <button type="button" class="filtre-btn aktif" data-filtre="Tümü">Tümü</button>
+                    <button type="button" class="filtre-btn" data-filtre="İzliyorum">İzliyorum</button>
+                    <button type="button" class="filtre-btn" data-filtre="Tamamlandı">Tamamlandı</button>
+                    <button type="button" class="filtre-btn" data-filtre="İzlemeyi Planlıyorum">Planlıyorum</button>
+                </div>
+                <div class="siralama-alani">
+                    <label for="listeSirala">Sırala:</label>
+                    <select id="listeSirala">
+                        <option value="varsayilan">Eklenme Sırası</option>
+                        <option value="puan-azalan">Puan (Yüksekten Düşüğe)</option>
+                        <option value="puan-artan">Puan (Düşükten Yükseğe)</option>
+                        <option value="ad-artan">İsim (A - Z)</option>
+                        <option value="ad-azalan">İsim (Z - A)</option>
+                    </select>
+                </div>
+            </div>
             <ul class="izlemelistesi"></ul>
         </section>
     </main>

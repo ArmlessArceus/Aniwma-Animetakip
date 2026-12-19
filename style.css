@@ -49,6 +49,7 @@ nav ul ul{
     border-radius: 0 0 5px 5px;
     box-shadow: 0px 8px 16px rgba(0,0,0,0.15);
     list-style-type: none;
+    z-index: 100;
 }
 nav ul ul li{
     border-bottom: 1px solid rgba(255,255,255,0.1);
@@ -527,6 +528,253 @@ footer{
     gap: 10px;
     flex-wrap: wrap;
 }
+.arama-alani {
+    display: flex;
+    align-items: center;
+    max-width: 460px;
+    margin-top: 15px;
+    background-color: #fdfbf7;
+    border: 2px solid #dcdcdc;
+    border-radius: 10px;
+    padding: 0 6px 0 14px;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.arama-alani:focus-within {
+    border-color: #ed8a63;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(237, 138, 99, 0.15);
+}
+.arama-ikon {
+    color: #8c9698;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+.arama-alani:focus-within .arama-ikon {
+    color: #ed8a63;
+}
+.arama-alani input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    padding: 11px 10px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+}
+.arama-temizle {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 7px;
+    background-color: transparent;
+    color: #8c9698;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.arama-temizle svg {
+    display: block;
+}
+.arama-temizle:hover {
+    background-color: #f3ece4;
+    color: #c05a4d;
+}
+.arama-temizle:active {
+    background-color: #e8ded3;
+    color: #a84438;
+}
+.arama-temizle.gizli {
+    display: none;
+}
+.liste-baslik {
+    color: #4a5759;
+    margin-bottom: 20px;
+}
+.buton-guncelle {
+    background-color: #ed8a63;
+}
+.buton-guncelle:hover {
+    background-color: #4a5759;
+}
+.liste-kontroller {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.liste-kontroller.gizli {
+    display: none;
+}
+.filtre-butonlari {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.filtre-btn {
+    padding: 7px 14px;
+    border: 2px solid #dcdcdc;
+    border-radius: 20px;
+    background-color: #fdfbf7;
+    color: #4a5759;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.filtre-btn:hover {
+    border-color: #ed8a63;
+    color: #ed8a63;
+}
+.filtre-btn.aktif {
+    background-color: #4a5759;
+    border-color: #4a5759;
+    color: #fdfbf7;
+}
+.siralama-alani {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.siralama-alani label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #4a5759;
+}
+.siralama-alani select {
+    padding: 7px 12px;
+    border: 2px solid #dcdcdc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    background-color: #ffffff;
+    color: #333;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+.siralama-alani select:focus {
+    border-color: #ed8a63;
+}
+.liste-sol {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+    min-width: 0;
+}
+.izlemelistesi li a {
+    margin-top: 0;
+}
+.izlemelistesi li a.liste-afis-link {
+    flex-shrink: 0;
+}
+.izlemelistesi li img.liste-afis {
+    width: 52px;
+    height: 74px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+}
+.listebilgi {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+.izlemelistesi li a.liste-baslik-link {
+    display: inline-block;
+    font-size: 15px;
+    color: #4a5759;
+    transition: color 0.2s ease;
+}
+.izlemelistesi li a.liste-baslik-link:hover {
+    color: #ed8a63;
+}
+.liste-detay {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #555;
+}
+.durum-etiket {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.durum-tamamlandi {
+    background-color: #e6f4ea;
+    color: #2e7d32;
+}
+.durum-izliyorum {
+    background-color: #fff0e6;
+    color: #d36a3e;
+}
+.durum-plan {
+    background-color: #e8eef0;
+    color: #4a5759;
+}
+nav a.nav-profil {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(255, 255, 255, 0.12);
+    padding: 5px 12px 5px 6px;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+nav a.nav-profil:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ed8a63;
+}
+.nav-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ed8a63;
+    flex-shrink: 0;
+}
+.nav-avatar-harf {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ed8a63;
+    color: #fdfbf7;
+    font-size: 13px;
+    font-weight: 700;
+}
+.nav-kullanici-adi {
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+}
+nav a.nav-giris {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 2px solid #ed8a63;
+    border-radius: 999px;
+    font-size: 14px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+nav a.nav-giris:hover {
+    background-color: #ed8a63;
+    color: #fdfbf7;
+}
 
 
 @media (max-width: 768px) {
@@ -617,5 +865,40 @@ footer{
     }
     .profil-butonlar {
         justify-content: center;
+    }
+    .arama-alani {
+        max-width: 100%;
+    }
+    .arama-alani input {
+        font-size: 16px;
+        padding: 11px 8px;
+    }
+    .arama-temizle {
+        width: 34px;
+        height: 34px;
+    }
+    .liste-baslik {
+        font-size: 20px;
+        margin-bottom: 14px;
+    }
+    .liste-kontroller {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .siralama-alani {
+        justify-content: space-between;
+    }
+    .siralama-alani select {
+        flex: 1;
+    }
+    .liste-sol {
+        width: 100%;
+    }
+    .listebuton {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    .nav-kullanici-adi {
+        max-width: 110px;
     }
 }

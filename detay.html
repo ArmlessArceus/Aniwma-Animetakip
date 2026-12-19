@@ -37,8 +37,7 @@
                 <div class="detay-bilgi">
                     <h2 id="animeBaslik">Frieren: Beyond Journey's End</h2>
                     <p id="animeAciklama">Büyücü Frieren ve cesur grubunun İblis Kral'ı yenmesinden sonraki yılları anlatan huzurlu ve duygusal bir yolculuk hikayesi.</p>
-                    
-                    <h3 class="altbaslik">Listeme Ekle</h3>
+                    <h3 class="altbaslik" id="detayFormBaslik">Listeme Ekle</h3>
                     <form action="#" method="post" class="detayform" id="detayForm" novalidate>
                         <div class="form-grup">
                             <label for="durum">İzleme Durumu:</label>
@@ -48,7 +47,6 @@
                                 <option value="izlenecek">İzlemeyi Planlıyorum</option>
                             </select>
                         </div>
-
                         <div class="form-grup">
                             <label for="puan">Puanım:</label>
                             <select id="puan" name="puan">
@@ -69,7 +67,7 @@
                             <label for="bolum">Bölüm:</label>
                             <input type="number" id="bolum" name="bolum" min="0" max="28" value="0">
                         </div>
-                        <button type="submit" class="buton">Listeye Ekle</button>
+                        <button type="submit" class="buton" id="detaySubmitButon">Listeye Ekle</button>
                     </form>
                     <p id="detayMesaj" style="margin-top: 12px; font-weight:600;"></p>
                     <div class="favori-alani">
